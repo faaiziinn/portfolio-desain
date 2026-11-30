@@ -2,8 +2,7 @@
 <html lang="id">
 <head>
     <meta charset="UTF-8">
-    <!-- viewport-fit=cover + tanpa user-scalable: dasar tampilan mobile yang konsisten di Chrome -->
-    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Ahmad Faisin, SE. — AF. Graphees | Graphic Designer &amp; Brand Identity</title>
     <meta name="description" content="Portofolio resmi Ahmad Faisin, SE. (AF. Graphees). Spesialis desain grafis modern, identitas visual &amp; branding, digital printing, ilustrasi, dan konten media sosial.">
     <meta name="keywords" content="Ahmad Faisin, AF Graphees, Graphic Designer, Desain Grafis, Jasa Desain Logo, Branding, Pamekasan, Portofolio Desain">
@@ -13,7 +12,6 @@
     <link rel="canonical" href="https://af-graphees.site/">
     <link rel="icon" type="image/png" href="images/AF New Logo2.png">
 
-    <!-- Open Graph & Twitter (gunakan URL absolut agar gambar tampil saat dibagikan) -->
     <meta property="og:type" content="website">
     <meta property="og:site_name" content="AF. Graphees">
     <meta property="og:url" content="https://af-graphees.site/">
@@ -25,218 +23,434 @@
     <meta name="twitter:description" content="Portofolio desain grafis profesional Ahmad Faisin, SE.">
     <meta name="twitter:image" content="https://af-graphees.site/images/AF%20New%20Logo2.png">
 
-    <!-- Fonts & library (versi dikunci agar stabil) -->
+    <!-- Penanda JS aktif: animasi reveal hanya dipakai jika JS berjalan -->
+    <script>document.documentElement.className = 'js';</script>
+
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;1,400&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
-    <script src="https://cdn.tailwindcss.com/3.4.17"></script>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
 
     <style>
-        /* ===== 1. BASE & ANTI-OVERFLOW (kunci perbaikan Chrome mobile) ===== */
-        html {
-            scroll-behavior: smooth;
-            -webkit-text-size-adjust: 100%;
-            text-size-adjust: 100%;
-            overflow-x: hidden;
-            width: 100%;
-        }
+        /* =====================================================
+           1. RESET & BASE
+           Semua CSS ditulis manual (tanpa Tailwind CDN) agar
+           tampilan konsisten di Chrome mobile & browser lain.
+           ===================================================== */
+        *, *::before, *::after { box-sizing: border-box; }
+        html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; scroll-behavior: smooth; overflow-x: hidden; }
         body {
-            font-family: 'Plus Jakarta Sans', sans-serif;
-            -webkit-font-smoothing: antialiased;
-            -moz-osx-font-smoothing: grayscale;
-            overflow-x: hidden;
-            width: 100%;
-            min-width: 320px;
-            transition: background-color .5s, color .5s;
+            margin: 0; min-width: 320px; overflow-x: hidden;
+            font-family: 'Plus Jakarta Sans', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+            font-size: 16px; line-height: 1.5; -webkit-font-smoothing: antialiased;
+            background: var(--bg1); color: var(--tx1); transition: background-color .4s, color .4s;
         }
-        /* Pembungkus: memotong elemen yang keluar layar (gambar hero, blur orb, marquee) */
+        img, svg { max-width: 100%; display: block; }
+        img { height: auto; }
+        a { color: inherit; text-decoration: none; }
+        button, input, select, textarea { font: inherit; color: inherit; }
+        button { cursor: pointer; background: none; border: 0; padding: 0; }
+        h1, h2, h3, h4, h5, p { margin: 0; }
+        section[id] { scroll-margin-top: 4.5rem; }
+        :focus-visible { outline: 2px solid #F97316; outline-offset: 2px; }
+        ::selection { background: #F97316; color: #fff; }
         #app { position: relative; width: 100%; overflow-x: clip; }
-        .font-serif-title { font-family: 'Playfair Display', serif; }
-        .hero-screen { min-height: 100vh; min-height: 100svh; }
+        .serif { font-family: 'Playfair Display', Georgia, serif; }
+        .orange { color: #F97316; }
+        .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+        .sr-only:focus { position: fixed; top: 1rem; left: 1rem; width: auto; height: auto; clip: auto; z-index: 100; padding: .5rem 1rem; background: #F97316; color: #fff; border-radius: .5rem; }
+        .hide { display: none !important; }
+        .wrap { width: 100%; max-width: 80rem; margin: 0 auto; padding: 0 1rem; }
 
-        /* ===== 2. TEMA ===== */
-        .theme-midnight {
-            --bg-primary:#070b13; --bg-secondary:#0f172a; --text-primary:#f8fafc; --text-secondary:#94a3b8;
-            --border-color:rgba(249,115,22,.16); --badge-bg:rgba(249,115,22,.1); --header-bg:rgba(7,11,19,.88);
-        }
-        .theme-cream {
-            --bg-primary:#FAF6F0; --bg-secondary:#FFFFFF; --text-primary:#1C1917; --text-secondary:#57534E;
-            --border-color:rgba(249,115,22,.22); --badge-bg:rgba(249,115,22,.08); --header-bg:rgba(250,246,240,.9);
-        }
-        .theme-minimalist {
-            --bg-primary:#F4F4F6; --bg-secondary:#FFFFFF; --text-primary:#18181B; --text-secondary:#52525B;
-            --border-color:rgba(249,115,22,.18); --badge-bg:rgba(249,115,22,.07); --header-bg:rgba(244,244,246,.9);
-        }
-        .c-bg-1 { background-color: var(--bg-primary); }
-        .c-bg-2 { background-color: var(--bg-secondary); }
-        .c-text-1 { color: var(--text-primary); }
-        .c-text-2 { color: var(--text-secondary); }
-        .c-border { border-color: var(--border-color); }
-        .c-badge { background-color: var(--badge-bg); }
-        .c-header { background-color: var(--header-bg); }
-
-        /* Logo footer: versi putih hanya untuk tema gelap */
+        /* =====================================================
+           2. TEMA
+           ===================================================== */
+        .theme-midnight { --bg1:#070b13; --bg2:#0f172a; --tx1:#f8fafc; --tx2:#94a3b8; --bd:rgba(249,115,22,.18); --badge:rgba(249,115,22,.1); --hdr:rgba(7,11,19,.9); }
+        .theme-cream { --bg1:#FAF6F0; --bg2:#FFFFFF; --tx1:#1C1917; --tx2:#57534E; --bd:rgba(249,115,22,.25); --badge:rgba(249,115,22,.08); --hdr:rgba(250,246,240,.92); }
+        .theme-minimalist { --bg1:#F4F4F6; --bg2:#FFFFFF; --tx1:#18181B; --tx2:#52525B; --bd:rgba(249,115,22,.2); --badge:rgba(249,115,22,.07); --hdr:rgba(244,244,246,.92); }
+        .t2 { color: var(--tx2); }
         .logo-light { display: none; }
         .theme-cream .logo-dark, .theme-minimalist .logo-dark { display: none; }
         .theme-cream .logo-light, .theme-minimalist .logo-light { display: block; }
 
-        /* ===== 3. KOMPONEN BERULANG ===== */
-        .section-label { display:flex; align-items:center; gap:.5rem; font-size:.875rem; font-weight:800; letter-spacing:.1em; text-transform:uppercase; color:#F97316; }
-        .section-label::before { content:""; width:1.5rem; height:2px; background:#F97316; }
-        .section-label.center { justify-content:center; }
-        .social-btn { width:2.5rem; height:2.5rem; border-radius:9999px; border:1px solid var(--border-color); background:var(--bg-secondary); color:#F97316; display:flex; align-items:center; justify-content:center; transition:all .3s; }
-        .social-btn:hover { background:#F97316; color:#fff; transform:scale(1.1); }
-        .social-btn.sm { width:2.25rem; height:2.25rem; background:transparent; color:var(--text-secondary); }
-        .social-btn.sm:hover { color:#F97316; border-color:#F97316; background:transparent; }
-        .tool-chip { display:inline-flex; align-items:center; gap:.5rem; padding:.375rem .875rem; border-radius:9999px; border:1px solid var(--border-color); background:var(--badge-bg); font-size:.75rem; font-weight:600; }
-        .tool-chip i { color:#F97316; }
-        .service-icon { width:2.25rem; height:2.25rem; border-radius:.75rem; background:var(--badge-bg); color:#F97316; display:flex; align-items:center; justify-content:center; flex-shrink:0; }
-        .field { width:100%; padding:.875rem 1.25rem; border-radius:.75rem; border:1px solid var(--border-color); background:var(--bg-primary); color:var(--text-primary); font-size:.875rem; transition:border-color .3s; }
-        .field:focus { outline:none; border-color:#F97316; }
-        .field::placeholder { color:#71717a; }
-        .field-label { display:block; margin-bottom:.5rem; font-size:.75rem; font-weight:700; letter-spacing:.05em; text-transform:uppercase; color:var(--text-secondary); }
-        .contact-icon { width:3rem; height:3rem; border-radius:1rem; background:var(--badge-bg); border:1px solid var(--border-color); color:#F97316; display:flex; align-items:center; justify-content:center; transition:all .3s; }
-        a:hover > .contact-icon { background:#F97316; color:#fff; }
-        .market-card { display:flex; align-items:center; gap:1rem; padding:1rem; border-radius:1rem; border:1px solid var(--border-color); background:var(--bg-secondary); transition:all .3s; }
-        .market-card:hover { border-color:rgba(249,115,22,.4); box-shadow:0 10px 25px rgba(249,115,22,.06); }
-        .market-icon { width:2.75rem; height:2.75rem; border-radius:.75rem; display:flex; align-items:center; justify-content:center; flex-shrink:0; }
+        /* =====================================================
+           3. KOMPONEN UMUM
+           ===================================================== */
+        .section { padding: 5rem 0; position: relative; overflow: hidden; }
+        .section.alt { background: var(--bg2); }
+        .label { display: flex; align-items: center; gap: .5rem; font-size: .8rem; font-weight: 800; letter-spacing: .1em; text-transform: uppercase; color: #F97316; }
+        .label::before { content: ""; width: 1.5rem; height: 2px; background: #F97316; flex-shrink: 0; }
+        .label.center { justify-content: center; }
+        .head { text-align: center; max-width: 48rem; margin: 0 auto 3rem; display: flex; flex-direction: column; gap: 1rem; }
+        .title { font-size: 1.875rem; font-weight: 800; letter-spacing: -.02em; line-height: 1.2; }
+        .btn { display: inline-flex; align-items: center; justify-content: center; gap: .6rem; border-radius: 9999px; font-weight: 700; transition: all .3s; }
+        .btn-solid { background: #F97316; color: #fff; padding: 1rem 2rem; box-shadow: 0 10px 25px rgba(249,115,22,.2); }
+        .btn-solid:hover { background: #EA580C; transform: scale(1.03); }
+        .btn-grad { background: linear-gradient(90deg,#F97316,#F59E0B); color: #fff; padding: .65rem 1.25rem; font-size: .875rem; font-weight: 600; }
+        .btn-grad:hover { box-shadow: 0 10px 25px rgba(249,115,22,.25); }
+        .orb { position: absolute; border-radius: 9999px; filter: blur(64px); pointer-events: none; }
+        .social { width: 2.5rem; height: 2.5rem; border-radius: 9999px; border: 1px solid var(--bd); background: var(--bg2); color: #F97316; display: flex; align-items: center; justify-content: center; transition: all .3s; }
+        .social:hover { background: #F97316; color: #fff; transform: scale(1.1); }
+        .social.sm { width: 2.25rem; height: 2.25rem; background: transparent; color: var(--tx2); }
+        .social.sm:hover { color: #F97316; border-color: #F97316; transform: none; background: transparent; }
+        .chip { display: inline-flex; align-items: center; gap: .5rem; padding: .375rem .875rem; border-radius: 9999px; border: 1px solid var(--bd); background: var(--badge); font-size: .75rem; font-weight: 600; }
+        .chip i { color: #F97316; }
 
-        /* ===== 4. ANIMASI ===== */
-        @keyframes softFloat { 0%,100% { transform: translate(-50%,0) rotate(0); } 50% { transform: translate(-50%,-8px) rotate(.5deg); } }
-        @keyframes pulseSoft { 0%,100% { opacity:.25; transform:scale(1); } 50% { opacity:.45; transform:scale(1.05); } }
+        /* =====================================================
+           4. HEADER
+           ===================================================== */
+        .header { position: fixed; top: 0; left: 0; right: 0; z-index: 40; background: var(--hdr); border-bottom: 1px solid var(--bd); -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px); padding: 1rem 0; transition: padding .3s, box-shadow .3s; }
+        .header.small { padding: .6rem 0; box-shadow: 0 4px 20px rgba(0,0,0,.15); }
+        .header .wrap { display: flex; align-items: center; justify-content: space-between; gap: .75rem; }
+        .header .logo img { height: 2rem; width: auto; }
+        .nav { display: none; gap: 2rem; font-size: .875rem; font-weight: 500; }
+        .nav a:hover { color: #F97316; }
+        .tools { display: flex; align-items: center; gap: .5rem; }
+        .themes { display: flex; gap: .25rem; padding: .25rem; border-radius: 9999px; background: var(--bg2); border: 1px solid var(--bd); }
+        .theme-btn { width: 2rem; height: 2rem; border-radius: 9999px; font-size: .75rem; color: #94a3b8; display: flex; align-items: center; justify-content: center; transition: all .3s; }
+        .theme-btn:hover { color: #F97316; }
+        .theme-btn.active { background: #F97316; color: #fff; }
+        .menu-btn { width: 2.5rem; height: 2.5rem; border-radius: .75rem; background: var(--bg2); border: 1px solid var(--bd); color: #F97316; display: flex; align-items: center; justify-content: center; font-size: 1.1rem; }
+        .header .cta { display: none; }
+        .mobile-menu { display: none; position: absolute; top: 100%; left: 0; right: 0; flex-direction: column; gap: .25rem; padding: 1.25rem 1.5rem 1.5rem; background: var(--bg1); border-bottom: 1px solid var(--bd); box-shadow: 0 20px 40px rgba(0,0,0,.25); }
+        .mobile-menu.open { display: flex; }
+        .mobile-menu a { padding: .65rem 0; font-weight: 500; border-bottom: 1px solid rgba(249,115,22,.1); }
+        .mobile-menu a:hover { color: #F97316; }
+        .mobile-menu a.wa { margin-top: .75rem; border: 0; text-align: center; background: #F97316; color: #fff; border-radius: .75rem; font-weight: 600; padding: .85rem; }
+
+        /* =====================================================
+           5. HERO (mobile: foto → sapaan → bio)
+           ===================================================== */
+        .hero { min-height: 100vh; min-height: 100svh; padding-top: 6.5rem; display: flex; align-items: flex-end; position: relative; overflow: hidden; }
+        .hero .wrap { position: relative; z-index: 10; }
+        .hero-grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: 1.5rem; align-items: center; }
+        .hero-photo { order: 1; position: relative; width: 100%; height: 380px; overflow: hidden; }
+        .hero-text { order: 2; display: flex; flex-direction: column; gap: 1.5rem; padding-bottom: 2rem; position: relative; z-index: 20; }
+        .hero-bio { order: 3; display: flex; flex-direction: column; gap: 1.5rem; padding-bottom: 3rem; position: relative; z-index: 20; }
+        .hero-glow { position: absolute; left: 50%; top: 50%; width: 16rem; height: 16rem; margin: -8rem 0 0 -8rem; border-radius: 9999px; background: #F97316; opacity: .3; filter: blur(80px); pointer-events: none; }
+        .hero-photo img { position: absolute; bottom: 0; left: 50%; height: 100%; width: auto; max-width: 100%; object-fit: contain; object-position: bottom; pointer-events: none; user-select: none; filter: drop-shadow(0 20px 40px rgba(249,115,22,.35)); animation: float 6s ease-in-out infinite; }
+        .hello { font-size: .8rem; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; color: #F97316; display: block; margin-bottom: 1rem; }
+        .hero h1 { font-size: 2.5rem; font-weight: 800; line-height: 1.25; letter-spacing: -.02em; }
+        .role { font-size: 1.35rem; font-style: italic; color: #F97316; margin-top: .5rem; }
+        .hero h2 { font-size: 1.1rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: #F97316; margin-bottom: .75rem; }
+        .hero-bio p { font-size: .9rem; line-height: 1.7; }
+        .hero-bio b { color: #F97316; font-weight: 600; }
+        .small-label { font-size: .75rem; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: #F97316; display: block; margin-bottom: .75rem; }
+        .socials { display: flex; gap: .75rem; }
+        .metrics { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; padding-top: 1.5rem; border-top: 1px solid var(--bd); }
+        .metrics strong { display: block; font-size: 1.5rem; font-weight: 800; color: #F97316; font-family: 'Playfair Display', Georgia, serif; }
+        .metrics span { font-size: 10px; text-transform: uppercase; letter-spacing: .08em; }
+
+        /* =====================================================
+           6. TENTANG
+           ===================================================== */
+        .about-grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: 3rem; align-items: center; }
+        .board { width: 100%; max-width: 26rem; margin: 0 auto; aspect-ratio: 4 / 5; background: var(--bg1); border: 2px solid var(--bd); border-radius: 1.5rem; box-shadow: 0 25px 50px rgba(0,0,0,.25); padding: 1.25rem; display: flex; flex-direction: column; justify-content: space-between; overflow: hidden; }
+        .board-bar { display: flex; justify-content: space-between; align-items: center; padding-bottom: 1rem; border-bottom: 1px solid rgba(249,115,22,.1); color: #F97316; font-size: .75rem; }
+        .board-bar.bottom { padding: 1rem 0 0; border: 0; border-top: 1px solid rgba(249,115,22,.1); color: var(--tx2); }
+        .dots { display: flex; gap: .375rem; }
+        .dots span { width: .75rem; height: .75rem; border-radius: 9999px; background: #F97316; }
+        .dots span:nth-child(1) { opacity: .3; } .dots span:nth-child(2) { opacity: .5; }
+        .board-tag { font-family: ui-monospace, Menlo, monospace; font-size: 10px; letter-spacing: .12em; text-transform: uppercase; font-weight: 600; }
+        .canvas { position: relative; flex: 1; margin: 1rem 0; background: rgba(249,115,22,.05); border: 1px solid rgba(249,115,22,.1); border-radius: 1rem; overflow: hidden; cursor: crosshair; touch-action: pan-y; min-height: 0; }
+        .canvas svg { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+        .canvas-text { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; padding: 1.5rem; pointer-events: none; user-select: none; }
+        .canvas-text i { font-size: 2.2rem; color: #F97316; margin-bottom: .75rem; }
+        .canvas-text h3 { font-size: 1.05rem; font-weight: 800; text-transform: uppercase; letter-spacing: .03em; }
+        .canvas-text p { font-size: 11px; margin-top: .25rem; max-width: 13rem; color: var(--tx2); }
+        .tool-icons { display: flex; gap: .75rem; }
+        .mono { font-family: ui-monospace, Menlo, monospace; font-size: 11px; }
+        .about-body { display: flex; flex-direction: column; gap: 2rem; min-width: 0; }
+        .about-body .intro { display: flex; flex-direction: column; gap: 1rem; }
+        .about-body p.lead { font-size: .95rem; line-height: 1.8; }
+        .services { display: grid; grid-template-columns: minmax(0, 1fr); gap: 1.25rem; }
+        .service { display: flex; gap: .875rem; align-items: flex-start; }
+        .service .ic { width: 2.25rem; height: 2.25rem; border-radius: .75rem; background: var(--badge); color: #F97316; display: flex; align-items: center; justify-content: center; flex-shrink: 0; font-size: .85rem; }
+        .service h4 { font-size: .875rem; font-weight: 700; }
+        .service p { font-size: .75rem; line-height: 1.6; margin-top: .25rem; }
+        .tools-box { padding-top: 1.5rem; border-top: 1px solid var(--bd); }
+        .chips { display: flex; flex-wrap: wrap; gap: .625rem; }
+
+        /* =====================================================
+           7. PORTOFOLIO
+           ===================================================== */
+        .marquee { position: relative; overflow: hidden; padding: 1rem 0; margin-bottom: 3rem; border-radius: 1.5rem; border: 1px solid var(--bd); background: rgba(249,115,22,.02); }
+        .marquee::before, .marquee::after { content: ""; position: absolute; top: 0; bottom: 0; width: 3rem; z-index: 2; pointer-events: none; }
+        .marquee::before { left: 0; background: linear-gradient(to right, var(--bg1), transparent); }
+        .marquee::after { right: 0; background: linear-gradient(to left, var(--bg1), transparent); }
+        .marquee-track { display: flex; width: max-content; animation: marquee 35s linear infinite; will-change: transform; }
+        .marquee-track:hover { animation-play-state: paused; }
+        .card { flex: 0 0 auto; width: 16rem; margin-right: 1.5rem; text-align: left; display: block; }
+        .card-img { position: relative; aspect-ratio: 4 / 3; border-radius: 1rem; overflow: hidden; border: 1px solid var(--bd); background: #0f172a; box-shadow: 0 10px 25px rgba(0,0,0,.25); }
+        .card-img img { width: 100%; height: 100%; object-fit: cover; transition: transform .7s cubic-bezier(.16,1,.3,1); }
+        .card:hover .card-img img { transform: scale(1.07); }
+        .card-cap { position: absolute; inset: 0; display: flex; flex-direction: column; justify-content: flex-end; padding: 1rem; background: linear-gradient(to top, rgba(67,20,7,.92), rgba(67,20,7,.3) 55%, transparent); opacity: 1; transition: opacity .3s; white-space: normal; }
+        .card-cap small { font-size: 10px; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; color: #FB923C; margin-bottom: .25rem; }
+        .card-cap h4 { font-size: .9rem; font-weight: 700; color: #fff; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+        .expand { display: flex; flex-direction: column; align-items: center; gap: .75rem; margin-bottom: 3rem; }
+        .expand button { width: 3.5rem; height: 3.5rem; border-radius: 9999px; background: rgba(249,115,22,.1); color: #F97316; border: 1px solid rgba(249,115,22,.2); display: flex; align-items: center; justify-content: center; font-size: 1.1rem; box-shadow: 0 4px 12px rgba(0,0,0,.15); transition: all .4s; }
+        .expand button:hover { background: #F97316; color: #fff; }
+        .expand button i { animation: bounce 1.4s infinite; }
+        .expand button i.up { animation: none; }
+        .expand span { font-size: .75rem; font-weight: 600; }
+        .gallery { display: none; padding-top: 2rem; border-top: 1px solid rgba(249,115,22,.15); }
+        .gallery.open { display: block; }
+        .gallery-box { display: flex; justify-content: center; padding: .75rem; border-radius: 1.5rem; background: var(--bg2); border: 1px solid var(--bd); }
+        .gallery-box a { display: block; width: 100%; max-width: 56rem; overflow: hidden; border-radius: 1rem; box-shadow: 0 25px 50px rgba(0,0,0,.3); }
+        .gallery-box img { width: 100%; height: auto; }
+        .sticky-close { display: none; position: fixed; bottom: 1.5rem; left: 50%; transform: translateX(-50%); z-index: 40; }
+        .sticky-close.show { display: block; }
+        .sticky-close button { display: flex; align-items: center; gap: .5rem; padding: .75rem 1.25rem; background: #F97316; color: #fff; border-radius: 9999px; font-size: .75rem; font-weight: 700; box-shadow: 0 20px 40px rgba(249,115,22,.4); }
+
+        /* =====================================================
+           8. ALUR KERJA
+           ===================================================== */
+        .steps { display: grid; grid-template-columns: minmax(0, 1fr); gap: 1.5rem; position: relative; }
+        .step { background: var(--bg1); border: 1px solid var(--bd); border-radius: 1.5rem; padding: 1.5rem; position: relative; z-index: 1; transition: box-shadow .3s; }
+        .step:hover { box-shadow: 0 20px 40px rgba(249,115,22,.07); }
+        .step .num { width: 3rem; height: 3rem; border-radius: 1rem; background: #F97316; color: #fff; font-weight: 800; font-size: 1.1rem; display: flex; align-items: center; justify-content: center; margin-bottom: 1.5rem; box-shadow: 0 10px 20px rgba(249,115,22,.15); transition: transform .3s; }
+        .step:hover .num { transform: scale(1.1); }
+        .step h4 { font-size: 1.1rem; font-weight: 700; margin-bottom: .5rem; transition: color .3s; }
+        .step:hover h4 { color: #F97316; }
+        .step p { font-size: .75rem; line-height: 1.7; }
+        .steps-line { display: none; position: absolute; top: 3.5rem; left: 10%; right: 10%; border-top: 2px dashed rgba(249,115,22,.25); }
+
+        /* =====================================================
+           9. MARKETPLACE
+           ===================================================== */
+        .markets { display: grid; grid-template-columns: minmax(0, 1fr); gap: 1rem; max-width: 64rem; margin: 0 auto; }
+        .market { display: flex; align-items: center; gap: 1rem; padding: 1rem; border-radius: 1rem; background: var(--bg2); border: 1px solid var(--bd); transition: all .3s; min-width: 0; }
+        .market:hover { border-color: rgba(249,115,22,.4); box-shadow: 0 10px 25px rgba(249,115,22,.06); }
+        .market .ic { width: 2.75rem; height: 2.75rem; border-radius: .75rem; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+        .market div { min-width: 0; flex: 1; }
+        .market h4 { font-size: .875rem; font-weight: 700; transition: color .3s; }
+        .market:hover h4 { color: #F97316; }
+        .market h4 i { font-size: 10px; opacity: .5; margin-left: .25rem; }
+        .market p { font-size: .75rem; margin-top: .125rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+        /* =====================================================
+           10. KONTAK
+           ===================================================== */
+        .contact-grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: 3rem; align-items: center; position: relative; z-index: 1; }
+        .contact-info { display: flex; flex-direction: column; gap: 2rem; min-width: 0; }
+        .contact-info .intro { display: flex; flex-direction: column; gap: 1rem; }
+        .contact-list { display: flex; flex-direction: column; gap: 1rem; }
+        .contact-item { display: flex; align-items: center; gap: 1rem; min-width: 0; }
+        .contact-item .ic { width: 3rem; height: 3rem; border-radius: 1rem; background: var(--badge); border: 1px solid var(--bd); color: #F97316; display: flex; align-items: center; justify-content: center; font-size: 1.1rem; flex-shrink: 0; transition: all .3s; }
+        a.contact-item:hover .ic { background: #F97316; color: #fff; }
+        .contact-item small { display: block; font-size: 10px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--tx2); }
+        .contact-item b { font-size: .875rem; font-weight: 700; overflow-wrap: anywhere; transition: color .3s; }
+        a.contact-item:hover b { color: #F97316; }
+        .form { background: var(--bg2); border: 1px solid var(--bd); border-radius: 1.5rem; padding: 1.5rem; box-shadow: 0 20px 40px rgba(0,0,0,.15); display: flex; flex-direction: column; gap: 1.5rem; min-width: 0; }
+        .field-label { display: block; margin-bottom: .5rem; font-size: .75rem; font-weight: 700; letter-spacing: .05em; text-transform: uppercase; color: var(--tx2); }
+        .field { width: 100%; padding: .875rem 1.25rem; border-radius: .75rem; border: 1px solid var(--bd); background: var(--bg1); color: var(--tx1); font-size: 16px; transition: border-color .3s; -webkit-appearance: none; appearance: none; }
+        select.field { background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'><path d='M1 1l5 5 5-5' fill='none' stroke='%23F97316' stroke-width='2'/></svg>"); background-repeat: no-repeat; background-position: right 1.1rem center; padding-right: 2.5rem; }
+        .field:focus { outline: none; border-color: #F97316; }
+        .field::placeholder { color: #71717a; }
+        textarea.field { resize: none; }
+        .submit { width: 100%; padding: 1rem; border-radius: .75rem; background: linear-gradient(90deg,#F97316,#F59E0B); color: #fff; font-weight: 700; display: flex; align-items: center; justify-content: center; gap: .5rem; box-shadow: 0 10px 25px rgba(249,115,22,.15); transition: all .3s; }
+        .submit:hover { background: linear-gradient(90deg,#EA580C,#D97706); }
+
+        /* =====================================================
+           11. FOOTER
+           ===================================================== */
+        .footer { border-top: 1px solid var(--bd); background: var(--bg2); padding: 3rem 0; position: relative; z-index: 1; }
+        .footer .wrap { display: flex; flex-direction: column; align-items: center; gap: 1.5rem; text-align: center; }
+        .footer img { height: 2rem; width: auto; }
+        .footer p { font-size: .75rem; }
+
+        /* =====================================================
+           12. TOAST & MODAL
+           ===================================================== */
+        .toast { position: fixed; bottom: 1.5rem; left: 1rem; right: 1rem; z-index: 60; max-width: 24rem; opacity: 0; transform: translateY(10px); pointer-events: none; transition: all .5s; }
+        .toast-card { display: flex; align-items: center; gap: .875rem; padding: 1rem 1.25rem; border-radius: 1rem; border: 1px solid; color: #fff; box-shadow: 0 25px 50px rgba(0,0,0,.4); }
+        .toast-card.success { background: rgba(2,44,34,.96); border-color: #10B981; }
+        .toast-card.error { background: rgba(76,5,25,.96); border-color: #F43F5E; }
+        .toast-ic { width: 2rem; height: 2rem; border-radius: 9999px; display: flex; align-items: center; justify-content: center; flex-shrink: 0; font-size: .85rem; }
+        .success .toast-ic { background: #10B981; } .error .toast-ic { background: #F43F5E; }
+        .toast h5 { font-size: .875rem; font-weight: 700; }
+        .toast p { font-size: .75rem; color: #e2e8f0; margin-top: .125rem; line-height: 1.5; }
+        .modal { display: none; position: fixed; inset: 0; z-index: 70; align-items: center; justify-content: center; padding: .75rem; }
+        .modal.open { display: flex; }
+        .modal-bg { position: fixed; inset: 0; background: rgba(2,6,23,.82); -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px); }
+        .modal-box { position: relative; z-index: 1; width: 100%; max-width: 56rem; max-height: 90vh; max-height: 90dvh; display: flex; flex-direction: column; background: var(--bg2); color: var(--tx1); border: 1px solid var(--bd); border-radius: 1.5rem; box-shadow: 0 30px 60px rgba(0,0,0,.5); overflow: hidden; }
+        .modal-top, .modal-foot { display: flex; align-items: center; padding: 1rem 1.25rem; flex-shrink: 0; }
+        .modal-top { justify-content: space-between; border-bottom: 1px solid var(--bd); }
+        .modal-foot { justify-content: flex-end; gap: .75rem; border-top: 1px solid var(--bd); }
+        .modal-top span { font-size: .75rem; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; color: #F97316; }
+        .modal-x { width: 2rem; height: 2rem; border-radius: 9999px; background: var(--bg1); border: 1px solid var(--bd); display: flex; align-items: center; justify-content: center; transition: all .2s; }
+        .modal-x:hover { background: #F97316; color: #fff; }
+        .modal-body { overflow-y: auto; flex: 1; padding: 1.25rem; display: flex; flex-direction: column; gap: 1.5rem; -webkit-overflow-scrolling: touch; }
+        .modal-img { aspect-ratio: 4 / 3; border-radius: 1rem; overflow: hidden; border: 1px solid var(--bd); background: rgba(0,0,0,.2); flex-shrink: 0; }
+        .modal-img img { width: 100%; height: 100%; object-fit: cover; }
+        .modal-cols { display: grid; grid-template-columns: minmax(0, 1fr); gap: 1.5rem; }
+        .modal-cols h3 { font-size: 1.5rem; font-weight: 800; margin-bottom: 1rem; line-height: 1.25; }
+        .modal-cols p#modal-desc { font-size: .9rem; line-height: 1.8; }
+        .meta { background: var(--bg1); border: 1px solid var(--bd); border-radius: 1rem; padding: 1.25rem; display: flex; flex-direction: column; gap: .75rem; height: fit-content; }
+        .meta small { display: block; font-size: 10px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: #F97316; }
+        .meta p { font-size: .875rem; font-weight: 700; margin-top: .25rem; }
+        .meta div + div { border-top: 1px solid var(--bd); padding-top: .75rem; }
+        .meta .tags { display: flex; flex-wrap: wrap; gap: .375rem; margin-top: .5rem; }
+        .meta .tags span { font-size: 10px; font-weight: 600; padding: .25rem .625rem; border-radius: 9999px; background: rgba(249,115,22,.1); color: #F97316; border: 1px solid rgba(249,115,22,.15); }
+        .btn-outline { padding: .65rem 1.5rem; border-radius: 9999px; border: 1px solid var(--bd); font-size: .75rem; font-weight: 700; transition: background .3s; }
+        .btn-outline:hover { background: rgba(249,115,22,.1); }
+        .btn-small { padding: .65rem 1.5rem; border-radius: 9999px; background: #F97316; color: #fff; font-size: .75rem; font-weight: 700; transition: background .3s; }
+        .btn-small:hover { background: #EA580C; }
+
+        /* =====================================================
+           13. ANIMASI
+           ===================================================== */
+        @keyframes float { 0%,100% { transform: translate(-50%,0) rotate(0); } 50% { transform: translate(-50%,-8px) rotate(.5deg); } }
         @keyframes marquee { from { transform: translateX(0); } to { transform: translateX(-50%); } }
-        .animate-soft-float { animation: softFloat 6s ease-in-out infinite; }
-        .animate-pulse-soft { animation: pulseSoft 8s ease-in-out infinite; }
-        .animate-marquee { animation: marquee 35s linear infinite; will-change: transform; width: max-content; }
-        .animate-marquee:hover { animation-play-state: paused; }
-        .hover-zoom img { transition: transform .75s cubic-bezier(.16,1,.3,1); }
-        .hover-zoom:hover img { transform: scale(1.07); }
-        .reveal { opacity:0; transform:translateY(28px); transition: opacity .8s cubic-bezier(.16,1,.3,1), transform .8s cubic-bezier(.16,1,.3,1); }
-        .reveal.active { opacity:1; transform:none; }
+        @keyframes pulse { 0%,100% { opacity: .25; transform: scale(1); } 50% { opacity: .45; transform: scale(1.05); } }
+        @keyframes bounce { 0%,100% { transform: translateY(-15%); } 50% { transform: translateY(0); } }
+        .pulse { animation: pulse 8s ease-in-out infinite; }
+        .js .reveal { opacity: 0; transform: translateY(28px); transition: opacity .8s cubic-bezier(.16,1,.3,1), transform .8s cubic-bezier(.16,1,.3,1); }
+        .js .reveal.active { opacity: 1; transform: none; }
         @media (prefers-reduced-motion: reduce) {
-            .animate-soft-float, .animate-pulse-soft, .animate-marquee { animation: none; }
-            .reveal { opacity:1; transform:none; transition:none; }
             html { scroll-behavior: auto; }
+            .hero-photo img, .marquee-track, .pulse, .expand button i { animation: none; }
+            .hero-photo img { transform: translateX(-50%); }
+            .js .reveal { opacity: 1; transform: none; transition: none; }
         }
 
-        /* ===== 5. LAIN-LAIN ===== */
-        ::-webkit-scrollbar { width: 8px; }
-        ::-webkit-scrollbar-track { background: var(--bg-primary); }
-        ::-webkit-scrollbar-thumb { background: #F97316; border-radius: 4px; }
-        :focus-visible { outline: 2px solid #F97316; outline-offset: 2px; }
-        section[id] { scroll-margin-top: 4.5rem; }
+        /* =====================================================
+           14. RESPONSIVE (mobile-first: aturan di bawah menambah layar lebih besar)
+           ===================================================== */
+        @media (hover: none) { .card-cap { opacity: 1; } }
+        @media (hover: hover) { .card-cap { opacity: 0; } .card:hover .card-cap, .card:focus-visible .card-cap { opacity: 1; } }
+
+        @media (min-width: 640px) {
+            .wrap { padding: 0 1.5rem; }
+            .hero h1 { font-size: 3rem; }
+            .role { font-size: 1.5rem; }
+            .hero-photo { height: 480px; }
+            .hero-glow { width: 24rem; height: 24rem; margin: -12rem 0 0 -12rem; }
+            .title { font-size: 2.25rem; }
+            .section { padding: 6rem 0; }
+            .card { width: 20rem; margin-right: 2rem; }
+            .card-cap h4 { font-size: 1rem; }
+            .marquee::before, .marquee::after { width: 6rem; }
+            .services { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+            .board { padding: 1.5rem; }
+            .form { padding: 2.5rem; }
+            .toast { left: auto; right: 1.5rem; }
+            .modal { padding: 1rem; }
+            .modal-top, .modal-foot { padding: 1rem 1.5rem; }
+            .modal-body { padding: 2rem; }
+        }
+        @media (min-width: 768px) {
+            .nav { display: flex; }
+            .menu-btn, .mobile-menu { display: none !important; }
+            .header .logo img { height: 2.5rem; }
+            .steps { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+            .markets { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+            .footer .wrap { flex-direction: row; justify-content: space-between; }
+        }
+        @media (min-width: 1024px) {
+            .header .cta { display: inline-flex; }
+            .hero { padding-top: 8rem; }
+            .hero-grid { grid-template-columns: 4fr 5fr 3fr; gap: 3rem; }
+            .hero-photo { order: 2; height: 600px; overflow: visible; }
+            .hero-text { order: 1; padding-bottom: 6rem; gap: 2rem; }
+            .hero-bio { order: 3; padding-bottom: 6rem; gap: 2rem; }
+            .hero-photo img { height: 115%; max-width: none; filter: drop-shadow(0 20px 50px rgba(249,115,22,.35)); }
+            .hero-glow { width: 28rem; height: 28rem; margin: -14rem 0 0 -14rem; }
+            .about-grid { grid-template-columns: 5fr 7fr; gap: 4rem; }
+            .contact-grid { grid-template-columns: 5fr 7fr; gap: 4rem; }
+            .steps { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+            .steps-line { display: block; }
+            .modal-cols { grid-template-columns: 2fr 1fr; gap: 2rem; }
+            .modal-cols h3 { font-size: 1.875rem; }
+        }
+        @media (min-width: 1280px) {
+            .hero h1 { font-size: 3.75rem; }
+            .hero-photo { height: 700px; }
+        }
     </style>
 </head>
-<body class="theme-midnight c-bg-1 c-text-1 selection:bg-orange-500 selection:text-white">
+<body class="theme-midnight">
 <div id="app">
 
-    <a href="#main-content" class="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-50 focus:px-4 focus:py-2 focus:bg-orange-500 focus:text-white focus:rounded-lg">Langsung ke Konten Utama</a>
+    <a href="#main-content" class="sr-only">Langsung ke Konten Utama</a>
 
     <!-- ===== HEADER ===== -->
-    <header id="main-header" class="fixed top-0 left-0 w-full z-40 backdrop-blur-md c-header c-border border-b py-4 transition-all duration-300">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 flex justify-between items-center gap-3">
-            <a href="#hero" class="flex items-center shrink-0" aria-label="Beranda AF Graphees">
-                <img src="images/AF New Logo2.png" alt="Logo AF Graphees" class="h-8 md:h-10 w-auto object-contain">
-            </a>
+    <header class="header" id="main-header">
+        <div class="wrap">
+            <a href="#hero" class="logo" aria-label="Beranda AF Graphees"><img src="images/AF New Logo2.png" alt="Logo AF Graphees"></a>
 
-            <nav class="hidden md:flex items-center gap-8 font-medium text-sm" aria-label="Navigasi utama">
-                <a href="#hero" class="hover:text-orange-500 transition-colors">Beranda</a>
-                <a href="#about" class="hover:text-orange-500 transition-colors">Tentang</a>
-                <a href="#portfolio" class="hover:text-orange-500 transition-colors">Karya</a>
-                <a href="#process" class="hover:text-orange-500 transition-colors">Alur Kerja</a>
-                <a href="#marketplaces" class="hover:text-orange-500 transition-colors">Marketplace</a>
-                <a href="#contact" class="hover:text-orange-500 transition-colors">Hubungi</a>
+            <nav class="nav" aria-label="Navigasi utama">
+                <a href="#hero">Beranda</a>
+                <a href="#about">Tentang</a>
+                <a href="#portfolio">Karya</a>
+                <a href="#process">Alur Kerja</a>
+                <a href="#marketplaces">Marketplace</a>
+                <a href="#contact">Hubungi</a>
             </nav>
 
-            <div class="flex items-center gap-2 sm:gap-4">
-                <div class="c-bg-2 p-1 rounded-full border c-border flex gap-1" role="group" aria-label="Pemilih tema warna">
-                    <button type="button" data-theme="midnight" class="theme-btn w-8 h-8 rounded-full flex items-center justify-center text-xs transition-all" title="Tema Midnight" aria-label="Tema Midnight"><i class="fa-solid fa-moon" aria-hidden="true"></i></button>
-                    <button type="button" data-theme="cream" class="theme-btn w-8 h-8 rounded-full flex items-center justify-center text-xs transition-all" title="Tema Creamy Vintage" aria-label="Tema Creamy Vintage"><i class="fa-solid fa-cookie" aria-hidden="true"></i></button>
-                    <button type="button" data-theme="minimalist" class="theme-btn w-8 h-8 rounded-full flex items-center justify-center text-xs transition-all" title="Tema Minimalist Gray" aria-label="Tema Minimalist Gray"><i class="fa-solid fa-circle-half-stroke" aria-hidden="true"></i></button>
+            <div class="tools">
+                <div class="themes" role="group" aria-label="Pemilih tema warna">
+                    <button type="button" class="theme-btn" data-theme="midnight" title="Tema Midnight" aria-label="Tema Midnight"><i class="fa-solid fa-moon" aria-hidden="true"></i></button>
+                    <button type="button" class="theme-btn" data-theme="cream" title="Tema Creamy Vintage" aria-label="Tema Creamy Vintage"><i class="fa-solid fa-cookie" aria-hidden="true"></i></button>
+                    <button type="button" class="theme-btn" data-theme="minimalist" title="Tema Minimalist Gray" aria-label="Tema Minimalist Gray"><i class="fa-solid fa-circle-half-stroke" aria-hidden="true"></i></button>
                 </div>
-
-                <button type="button" id="mobile-menu-btn" class="md:hidden w-10 h-10 rounded-xl c-bg-2 border c-border flex items-center justify-center text-orange-500" aria-label="Buka menu navigasi" aria-expanded="false" aria-controls="mobile-menu">
-                    <i class="fa-solid fa-bars-staggered text-lg" id="menu-icon" aria-hidden="true"></i>
-                </button>
-
-                <a href="https://wa.me/6285117773960" target="_blank" rel="noopener noreferrer" class="hidden lg:inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-gradient-to-r from-orange-500 to-amber-500 text-white font-semibold text-sm hover:shadow-lg hover:shadow-orange-500/20 transition-all">
-                    Mari Berdiskusi <i class="fa-solid fa-arrow-right text-xs" aria-hidden="true"></i>
-                </a>
+                <button type="button" class="menu-btn" id="mobile-menu-btn" aria-label="Buka menu navigasi" aria-expanded="false" aria-controls="mobile-menu"><i class="fa-solid fa-bars-staggered" id="menu-icon" aria-hidden="true"></i></button>
+                <a href="https://wa.me/6285117773960" target="_blank" rel="noopener noreferrer" class="btn btn-grad cta">Mari Berdiskusi <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
             </div>
         </div>
 
-        <nav id="mobile-menu" class="hidden md:hidden c-bg-1 border-b c-border py-6 px-6 flex-col gap-2 absolute top-full left-0 w-full shadow-2xl" aria-label="Navigasi mobile">
-            <a href="#hero" class="py-2 border-b border-orange-500/10 font-medium">Beranda</a>
-            <a href="#about" class="py-2 border-b border-orange-500/10 font-medium">Tentang</a>
-            <a href="#portfolio" class="py-2 border-b border-orange-500/10 font-medium">Karya</a>
-            <a href="#process" class="py-2 border-b border-orange-500/10 font-medium">Alur Kerja</a>
-            <a href="#marketplaces" class="py-2 border-b border-orange-500/10 font-medium">Marketplace</a>
-            <a href="#contact" class="py-2 font-medium">Hubungi</a>
-            <a href="https://wa.me/6285117773960" target="_blank" rel="noopener noreferrer" class="text-center py-3 rounded-xl bg-orange-500 text-white font-semibold mt-2">Mari Berdiskusi <i class="fa-solid fa-arrow-right text-sm" aria-hidden="true"></i></a>
+        <nav class="mobile-menu" id="mobile-menu" aria-label="Navigasi mobile">
+            <a href="#hero">Beranda</a>
+            <a href="#about">Tentang</a>
+            <a href="#portfolio">Karya</a>
+            <a href="#process">Alur Kerja</a>
+            <a href="#marketplaces">Marketplace</a>
+            <a href="#contact">Hubungi</a>
+            <a href="https://wa.me/6285117773960" target="_blank" rel="noopener noreferrer" class="wa">Mari Berdiskusi <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
         </nav>
     </header>
 
     <main id="main-content">
 
         <!-- ===== 1. HERO ===== -->
-        <section id="hero" class="hero-screen pt-28 lg:pt-32 relative flex items-end overflow-hidden">
-            <div class="absolute -top-40 -left-40 w-96 h-96 rounded-full bg-gradient-to-br from-orange-500/20 to-transparent blur-3xl animate-pulse-soft pointer-events-none" aria-hidden="true"></div>
-            <div class="absolute top-1/2 -right-20 w-[450px] h-[450px] rounded-full bg-gradient-to-bl from-amber-500/10 to-transparent blur-3xl animate-pulse-soft pointer-events-none" aria-hidden="true"></div>
+        <section id="hero" class="hero">
+            <div class="orb pulse" style="top:-10rem;left:-10rem;width:24rem;height:24rem;background:linear-gradient(135deg,rgba(249,115,22,.2),transparent)" aria-hidden="true"></div>
+            <div class="orb pulse" style="top:50%;right:-5rem;width:28rem;height:28rem;background:linear-gradient(225deg,rgba(245,158,11,.1),transparent)" aria-hidden="true"></div>
 
-            <div class="max-w-7xl mx-auto px-4 sm:px-6 relative z-10 w-full">
-                <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-12 items-center">
+            <div class="wrap">
+                <div class="hero-grid">
 
-                    <!-- Kiri: sapaan -->
-                    <div class="lg:col-span-4 order-2 lg:order-1 flex flex-col justify-center space-y-6 pb-12 lg:pb-24 relative z-20">
-                        <div class="space-y-4">
-                            <span class="text-xs sm:text-sm font-extrabold tracking-widest text-orange-500 uppercase block">HELLO EVERYONE, Saya</span>
-                            <h1 class="text-4xl sm:text-5xl xl:text-6xl font-extrabold tracking-tight leading-[1.25]">Ahmad <br>Faisin, SE<span class="text-orange-500">.</span></h1>
-                            <p class="text-xl sm:text-2xl font-serif-title italic text-orange-500">Graphic Designer</p>
+                    <div class="hero-photo">
+                        <div class="hero-glow pulse" aria-hidden="true"></div>
+                        <img src="images/foto-profil.png" alt="Ahmad Faisin, SE. - Graphic Designer" onerror="this.onerror=null;this.src='https://placehold.co/600x700/0f172a/f97316?text=Ahmad+Faisin';">
+                    </div>
+
+                    <div class="hero-text">
+                        <div>
+                            <span class="hello">HELLO EVERYONE, Saya</span>
+                            <h1>Ahmad <br>Faisin, SE<span class="orange">.</span></h1>
+                            <p class="role serif">Graphic Designer</p>
+                        </div>
+                        <div><a href="#about" class="btn btn-solid">Tentang Saya <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a></div>
+                    </div>
+
+                    <div class="hero-bio">
+                        <div>
+                            <h2 class="serif">About Me</h2>
+                            <p class="t2">Perkenalkan nama saya Faisin, <b>"AF"</b> diambil dari inisial nama saya yang digabung dengan <b>"GRAPHEES"</b> untuk memberikan nuansa "Grafis" di dalamnya. Saya mendapat gelar <b>Sarjana Ekonomi</b> dari Institut Agama Islam Al-Khairat Pamekasan pada tahun 2025.</p>
                         </div>
                         <div>
-                            <a href="#about" class="inline-flex items-center gap-3 px-8 py-4 rounded-full bg-orange-500 hover:bg-orange-600 text-white font-bold shadow-lg shadow-orange-500/20 transition-all">
-                                Tentang Saya <i class="fa-solid fa-arrow-right text-xs" aria-hidden="true"></i>
-                            </a>
-                        </div>
-                    </div>
-
-                    <!-- Tengah: foto (tidak boleh melebar keluar layar di mobile) -->
-                    <div class="lg:col-span-5 order-1 lg:order-2 relative w-full h-[380px] sm:h-[480px] lg:h-[600px] xl:h-[700px] overflow-hidden lg:overflow-visible z-10">
-                        <div class="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 w-64 h-64 sm:w-96 sm:h-96 rounded-full bg-orange-500 opacity-30 blur-[80px] animate-pulse-soft pointer-events-none" aria-hidden="true"></div>
-                        <img src="images/foto-profil.png" alt="Ahmad Faisin, SE. - Graphic Designer"
-                             class="animate-soft-float absolute bottom-0 left-1/2 h-full lg:h-[115%] w-auto max-w-full lg:max-w-none object-contain object-bottom select-none pointer-events-none drop-shadow-[0_20px_50px_rgba(249,115,22,0.35)]"
-                             onerror="this.onerror=null;this.src='https://placehold.co/600x700/0f172a/f97316?text=Ahmad+Faisin';">
-                    </div>
-
-                    <!-- Kanan: bio singkat -->
-                    <div class="lg:col-span-3 order-3 flex flex-col justify-center space-y-6 pb-12 lg:pb-24 relative z-20">
-                        <div class="space-y-3">
-                            <h2 class="text-lg font-bold tracking-wider text-orange-500 uppercase font-serif-title">About Me</h2>
-                            <p class="text-sm sm:text-base c-text-2 leading-relaxed">
-                                Perkenalkan nama saya Faisin, <span class="text-orange-500 font-semibold">"AF"</span> diambil dari inisial nama saya yang digabung dengan <span class="text-orange-500 font-semibold">"GRAPHEES"</span> untuk memberikan nuansa "Grafis" di dalamnya. Saya mendapat gelar <span class="text-orange-500 font-semibold">Sarjana Ekonomi</span> dari Institut Agama Islam Al-Khairat Pamekasan pada tahun 2025.
-                            </p>
-                        </div>
-
-                        <div class="space-y-3">
-                            <span class="text-xs font-bold tracking-widest text-orange-500 uppercase block">Find me on</span>
-                            <div class="flex items-center gap-3">
-                                <a href="https://wa.me/6285117773960" target="_blank" rel="noopener noreferrer" class="social-btn" title="WhatsApp" aria-label="WhatsApp"><i class="fa-brands fa-whatsapp text-lg" aria-hidden="true"></i></a>
-                                <a href="https://www.instagram.com/a.faaiziinn/" target="_blank" rel="noopener noreferrer" class="social-btn" title="Instagram Personal" aria-label="Instagram Personal"><i class="fa-brands fa-instagram text-lg" aria-hidden="true"></i></a>
-                                <a href="https://www.instagram.com/af.graphees/" target="_blank" rel="noopener noreferrer" class="social-btn" title="Instagram Portofolio" aria-label="Instagram Portofolio"><i class="fa-brands fa-instagram text-lg" aria-hidden="true"></i></a>
-                                <a href="https://www.tiktok.com/@faaiziinn" target="_blank" rel="noopener noreferrer" class="social-btn" title="TikTok" aria-label="TikTok"><i class="fa-brands fa-tiktok text-lg" aria-hidden="true"></i></a>
+                            <span class="small-label">Find me on</span>
+                            <div class="socials">
+                                <a href="https://wa.me/6285117773960" target="_blank" rel="noopener noreferrer" class="social" title="WhatsApp" aria-label="WhatsApp"><i class="fa-brands fa-whatsapp" aria-hidden="true"></i></a>
+                                <a href="https://www.instagram.com/a.faaiziinn/" target="_blank" rel="noopener noreferrer" class="social" title="Instagram Personal" aria-label="Instagram Personal"><i class="fa-brands fa-instagram" aria-hidden="true"></i></a>
+                                <a href="https://www.instagram.com/af.graphees/" target="_blank" rel="noopener noreferrer" class="social" title="Instagram Portofolio" aria-label="Instagram Portofolio"><i class="fa-brands fa-instagram" aria-hidden="true"></i></a>
+                                <a href="https://www.tiktok.com/@faaiziinn" target="_blank" rel="noopener noreferrer" class="social" title="TikTok" aria-label="TikTok"><i class="fa-brands fa-tiktok" aria-hidden="true"></i></a>
                             </div>
                         </div>
-
-                        <div class="pt-6 border-t c-border grid grid-cols-2 gap-4">
-                            <div>
-                                <div class="text-2xl font-extrabold text-orange-500 font-serif-title">5+</div>
-                                <div class="text-[10px] c-text-2 uppercase tracking-wider mt-1">Tahun Pengalaman</div>
-                            </div>
-                            <div>
-                                <div class="text-2xl font-extrabold text-orange-500 font-serif-title">120+</div>
-                                <div class="text-[10px] c-text-2 uppercase tracking-wider mt-1">Proyek Selesai</div>
-                            </div>
+                        <div class="metrics">
+                            <div><strong>5+</strong><span class="t2">Tahun Pengalaman</span></div>
+                            <div><strong>120+</strong><span class="t2">Proyek Selesai</span></div>
                         </div>
                     </div>
 
@@ -245,23 +459,18 @@
         </section>
 
         <!-- ===== 2. TENTANG ===== -->
-        <section id="about" class="py-20 sm:py-24 c-bg-2">
-            <div class="max-w-7xl mx-auto px-4 sm:px-6 grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-center">
+        <section id="about" class="section alt">
+            <div class="wrap about-grid">
 
-                <div class="lg:col-span-5 reveal">
-                    <div class="w-full max-w-[420px] mx-auto aspect-[4/5] c-bg-1 border-2 c-border rounded-3xl shadow-2xl p-5 sm:p-6 overflow-hidden flex flex-col justify-between">
-                        <div class="flex justify-between items-center pb-4 border-b border-orange-500/10">
-                            <div class="flex gap-1.5" aria-hidden="true">
-                                <span class="w-3 h-3 rounded-full bg-orange-500/30"></span>
-                                <span class="w-3 h-3 rounded-full bg-orange-500/50"></span>
-                                <span class="w-3 h-3 rounded-full bg-orange-500"></span>
-                            </div>
-                            <span class="text-[10px] tracking-widest font-mono text-orange-500 uppercase font-semibold">Artboard - 01</span>
-                            <i class="fa-solid fa-crop-simple text-orange-500 text-xs" aria-hidden="true"></i>
+                <div class="reveal">
+                    <div class="board">
+                        <div class="board-bar">
+                            <div class="dots" aria-hidden="true"><span></span><span></span><span></span></div>
+                            <span class="board-tag">Artboard - 01</span>
+                            <i class="fa-solid fa-crop-simple" aria-hidden="true"></i>
                         </div>
-
-                        <div id="interactive-box" class="relative flex-1 my-4 bg-orange-500/5 rounded-2xl overflow-hidden border border-orange-500/10 cursor-crosshair" style="touch-action:pan-y">
-                            <svg class="absolute inset-0 w-full h-full pointer-events-none" viewBox="0 0 380 300" preserveAspectRatio="none" aria-hidden="true">
+                        <div class="canvas" id="interactive-box">
+                            <svg viewBox="0 0 380 300" preserveAspectRatio="none" aria-hidden="true">
                                 <path id="bezier-path" d="M 50 150 C 120 40, 260 260, 330 150" fill="none" stroke="#F97316" stroke-width="3" stroke-linecap="round"/>
                                 <line id="guide-line1" x1="50" y1="150" x2="120" y2="40" stroke="rgba(249,115,22,0.45)" stroke-width="1.5" stroke-dasharray="3,3"/>
                                 <line id="guide-line2" x1="330" y1="150" x2="260" y2="260" stroke="rgba(249,115,22,0.45)" stroke-width="1.5" stroke-dasharray="3,3"/>
@@ -270,60 +479,41 @@
                                 <circle id="control-node1" cx="120" cy="40" r="4.5" fill="#F97316"/>
                                 <circle id="control-node2" cx="260" cy="260" r="4.5" fill="#F97316"/>
                             </svg>
-                            <div class="absolute inset-0 flex flex-col justify-center items-center p-6 text-center select-none pointer-events-none">
-                                <i class="fa-solid fa-circle-nodes text-orange-500 text-4xl mb-3" aria-hidden="true"></i>
-                                <h3 class="text-lg font-extrabold uppercase tracking-wide leading-tight">Eksplorasi Kurva</h3>
-                                <p class="text-[11px] c-text-2 mt-1 max-w-[210px]">Gerakkan kursor atau sentuh area ini untuk memanipulasi kurva vektor secara interaktif.</p>
+                            <div class="canvas-text">
+                                <i class="fa-solid fa-circle-nodes" aria-hidden="true"></i>
+                                <h3>Eksplorasi Kurva</h3>
+                                <p>Gerakkan kursor atau sentuh area ini untuk memanipulasi kurva vektor secara interaktif.</p>
                             </div>
                         </div>
-
-                        <div class="flex justify-between items-center pt-4 border-t border-orange-500/10">
-                            <div class="flex gap-3 text-xs c-text-2" aria-hidden="true">
-                                <i class="fa-solid fa-bezier-curve text-orange-500"></i><i class="fa-solid fa-pen-nib"></i><i class="fa-solid fa-signature"></i><i class="fa-solid fa-palette"></i>
-                            </div>
-                            <span id="artboard-coords" class="text-[11px] c-text-2 font-mono">X: 120px | Y: 40px</span>
+                        <div class="board-bar bottom">
+                            <div class="tool-icons" aria-hidden="true"><i class="fa-solid fa-bezier-curve orange"></i><i class="fa-solid fa-pen-nib"></i><i class="fa-solid fa-signature"></i><i class="fa-solid fa-palette"></i></div>
+                            <span class="mono" id="artboard-coords">X: 120px | Y: 40px</span>
                         </div>
                     </div>
                 </div>
 
-                <div class="lg:col-span-7 space-y-8 reveal">
-                    <div class="space-y-4">
-                        <h2 class="section-label">Tentang Kreator</h2>
-                        <h3 class="text-3xl sm:text-4xl font-extrabold tracking-tight leading-tight">
-                            Mendedikasikan Kreativitas dan Pengaruh Visual untuk Menghadirkan <span class="font-serif-title italic font-normal text-orange-500">Hasil Nyata</span>.
-                        </h3>
+                <div class="about-body reveal">
+                    <div class="intro">
+                        <h2 class="label">Tentang Kreator</h2>
+                        <h3 class="title">Mendedikasikan Kreativitas dan Pengaruh Visual untuk Menghadirkan <span class="serif orange" style="font-style:italic;font-weight:400">Hasil Nyata</span>.</h3>
                     </div>
-                    <p class="c-text-2 leading-relaxed text-sm sm:text-base">
-                        Saya sebagai Influencer dan Content Creator memulai kreativitas dari kesenangan berbagi informasi melalui media visual yang kemudian saya proses dengan tekun untuk terus belajar serta menangani banyak proyek dari berbagai klien, UMKM, lembaga pendidikan hingga perusahaan besar.
-                    </p>
+                    <p class="lead t2">Saya sebagai Influencer dan Content Creator memulai kreativitas dari kesenangan berbagi informasi melalui media visual yang kemudian saya proses dengan tekun untuk terus belajar serta menangani banyak proyek dari berbagai klien, UMKM, lembaga pendidikan hingga perusahaan besar.</p>
 
-                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
-                        <div class="flex items-start gap-3.5">
-                            <div class="service-icon"><i class="fa-solid fa-bezier-curve text-sm" aria-hidden="true"></i></div>
-                            <div><h4 class="font-bold text-sm">Identitas Visual &amp; Branding</h4><p class="text-xs c-text-2 mt-1 leading-relaxed">Pembuatan logo unik, pedoman brand, desain kemasan, dan media cetak premium.</p></div>
-                        </div>
-                        <div class="flex items-start gap-3.5">
-                            <div class="service-icon"><i class="fa-solid fa-print text-sm" aria-hidden="true"></i></div>
-                            <div><h4 class="font-bold text-sm">Desain Digital Printing</h4><p class="text-xs c-text-2 mt-1 leading-relaxed">Media promosi cetak seperti banner, brosur, kaos, kartu nama, dan cinderamata dengan kualitas warna presisi.</p></div>
-                        </div>
-                        <div class="flex items-start gap-3.5">
-                            <div class="service-icon"><i class="fa-solid fa-icons text-sm" aria-hidden="true"></i></div>
-                            <div><h4 class="font-bold text-sm">Ilustrasi &amp; Tipografi</h4><p class="text-xs c-text-2 mt-1 leading-relaxed">Sketsa kustom, desain vektor modern, serta pengerjaan seni tipografi khusus.</p></div>
-                        </div>
-                        <div class="flex items-start gap-3.5">
-                            <div class="service-icon"><i class="fa-solid fa-bullhorn text-sm" aria-hidden="true"></i></div>
-                            <div><h4 class="font-bold text-sm">Desain Iklan &amp; Media Sosial</h4><p class="text-xs c-text-2 mt-1 leading-relaxed">Materi promosi sosial media yang estetik dan mampu mendongkrak konversi.</p></div>
-                        </div>
+                    <div class="services">
+                        <div class="service"><div class="ic"><i class="fa-solid fa-bezier-curve" aria-hidden="true"></i></div><div><h4>Identitas Visual &amp; Branding</h4><p class="t2">Pembuatan logo unik, pedoman brand, desain kemasan, dan media cetak premium.</p></div></div>
+                        <div class="service"><div class="ic"><i class="fa-solid fa-print" aria-hidden="true"></i></div><div><h4>Desain Digital Printing</h4><p class="t2">Media promosi cetak seperti banner, brosur, kaos, kartu nama, dan cinderamata dengan kualitas warna presisi.</p></div></div>
+                        <div class="service"><div class="ic"><i class="fa-solid fa-icons" aria-hidden="true"></i></div><div><h4>Ilustrasi &amp; Tipografi</h4><p class="t2">Sketsa kustom, desain vektor modern, serta pengerjaan seni tipografi khusus.</p></div></div>
+                        <div class="service"><div class="ic"><i class="fa-solid fa-bullhorn" aria-hidden="true"></i></div><div><h4>Desain Iklan &amp; Media Sosial</h4><p class="t2">Materi promosi sosial media yang estetik dan mampu mendongkrak konversi.</p></div></div>
                     </div>
 
-                    <div class="pt-6 border-t c-border">
-                        <h4 class="text-xs font-bold uppercase tracking-widest text-orange-500 mb-4">Aplikasi &amp; Alat Kerja Favorit</h4>
-                        <div class="flex flex-wrap gap-2.5">
-                            <span class="tool-chip"><i class="fa-solid fa-feather" aria-hidden="true"></i> Affinity by Canva</span>
-                            <span class="tool-chip"><i class="fa-solid fa-bezier-curve" aria-hidden="true"></i> Corel Draw</span>
-                            <span class="tool-chip"><i class="fa-solid fa-wand-magic-sparkles" aria-hidden="true"></i> Photoshop</span>
-                            <span class="tool-chip"><i class="fa-solid fa-pen-nib" aria-hidden="true"></i> Sketchbook Pro</span>
-                            <span class="tool-chip"><i class="fa-solid fa-palette" aria-hidden="true"></i> Canva</span>
+                    <div class="tools-box">
+                        <span class="small-label" style="margin-bottom:1rem">Aplikasi &amp; Alat Kerja Favorit</span>
+                        <div class="chips">
+                            <span class="chip"><i class="fa-solid fa-feather" aria-hidden="true"></i> Affinity by Canva</span>
+                            <span class="chip"><i class="fa-solid fa-bezier-curve" aria-hidden="true"></i> Corel Draw</span>
+                            <span class="chip"><i class="fa-solid fa-wand-magic-sparkles" aria-hidden="true"></i> Photoshop</span>
+                            <span class="chip"><i class="fa-solid fa-pen-nib" aria-hidden="true"></i> Sketchbook Pro</span>
+                            <span class="chip"><i class="fa-solid fa-palette" aria-hidden="true"></i> Canva</span>
                         </div>
                     </div>
                 </div>
@@ -331,116 +521,94 @@
         </section>
 
         <!-- ===== 3. PORTOFOLIO ===== -->
-        <section id="portfolio" class="py-20 sm:py-24 overflow-hidden">
-            <div class="max-w-7xl mx-auto px-4 sm:px-6">
-                <div class="text-center max-w-3xl mx-auto mb-12 sm:mb-16 space-y-4 reveal">
-                    <h2 class="section-label center">Galeri Hasil Karya</h2>
-                    <h3 class="text-3xl sm:text-4xl font-extrabold tracking-tight">Karya Unggulan Pilihan</h3>
-                    <p class="c-text-2 text-sm leading-relaxed">Berikut beberapa hasil karya terbaik dari berbagai kategori desain. Ketuk salah satu karya untuk melihat studi kasus, atau gunakan tombol panah di bawah untuk membuka galeri lengkap.</p>
+        <section id="portfolio" class="section">
+            <div class="wrap">
+                <div class="head reveal">
+                    <h2 class="label center">Galeri Hasil Karya</h2>
+                    <h3 class="title">Karya Unggulan Pilihan</h3>
+                    <p class="t2" style="font-size:.875rem;line-height:1.7">Berikut beberapa hasil karya terbaik dari berbagai kategori desain. Ketuk salah satu karya untuk melihat studi kasus, atau gunakan tombol panah di bawah untuk membuka galeri lengkap.</p>
                 </div>
 
-                <div class="relative w-full overflow-hidden py-4 mb-12 rounded-3xl bg-orange-500/[0.02] border c-border reveal">
-                    <div class="absolute left-0 top-0 bottom-0 w-12 sm:w-24 z-20 pointer-events-none" style="background-image:linear-gradient(to right,var(--bg-primary),transparent)" aria-hidden="true"></div>
-                    <div class="absolute right-0 top-0 bottom-0 w-12 sm:w-24 z-20 pointer-events-none" style="background-image:linear-gradient(to left,var(--bg-primary),transparent)" aria-hidden="true"></div>
-                    <div id="portfolio-marquee-track" class="flex items-center animate-marquee"></div>
+                <div class="marquee reveal"><div class="marquee-track" id="portfolio-marquee-track"></div></div>
+
+                <div class="expand reveal">
+                    <button type="button" id="expand-portfolio-btn" title="Lihat galeri lengkap" aria-label="Buka atau tutup galeri karya lengkap" aria-expanded="false" aria-controls="extended-portfolio-container"><i class="fa-solid fa-chevron-down" id="expand-btn-icon" aria-hidden="true"></i></button>
+                    <span class="t2" id="expand-btn-label">Lihat Kanvas Galeri Lengkap</span>
                 </div>
 
-                <div class="flex flex-col items-center gap-3 mb-12 reveal">
-                    <button type="button" id="expand-portfolio-btn" class="group w-14 h-14 rounded-full bg-orange-500/10 hover:bg-orange-500 text-orange-500 hover:text-white flex items-center justify-center border border-orange-500/20 shadow-md transition-all duration-500" title="Lihat galeri lengkap" aria-label="Buka atau tutup galeri karya lengkap" aria-expanded="false" aria-controls="extended-portfolio-container">
-                        <i class="fa-solid fa-chevron-down text-lg" id="expand-btn-icon" aria-hidden="true"></i>
-                    </button>
-                    <span id="expand-btn-label" class="text-xs font-semibold c-text-2">Lihat Kanvas Galeri Lengkap</span>
-                </div>
-
-                <div id="extended-portfolio-container" class="hidden pt-8 border-t border-orange-500/15">
-                    <div class="w-full flex justify-center p-3 sm:p-6 rounded-3xl c-bg-2 border c-border">
-                        <div class="w-full max-w-4xl overflow-hidden rounded-2xl shadow-2xl">
-                            <a href="images/Full Hasil Desain.jpg" target="_blank" rel="noopener noreferrer" title="Buka gambar di tab baru">
-                                <img src="images/Full Hasil Desain.jpg" alt="Kanvas lengkap portofolio Ahmad Faisin" loading="lazy" class="w-full h-auto block">
-                            </a>
-                        </div>
+                <div class="gallery" id="extended-portfolio-container">
+                    <div class="gallery-box">
+                        <a href="images/Full Hasil Desain.jpg" target="_blank" rel="noopener noreferrer" title="Buka gambar di tab baru"><img src="images/Full Hasil Desain.jpg" alt="Kanvas lengkap portofolio Ahmad Faisin" loading="lazy"></a>
                     </div>
                 </div>
             </div>
         </section>
 
         <!-- ===== 4. ALUR KERJA ===== -->
-        <section id="process" class="py-20 sm:py-24 c-bg-2">
-            <div class="max-w-7xl mx-auto px-4 sm:px-6">
-                <div class="text-center max-w-2xl mx-auto mb-12 sm:mb-16 space-y-4 reveal">
-                    <h2 class="section-label center">Metodologi Kerja</h2>
-                    <h3 class="text-3xl sm:text-4xl font-extrabold tracking-tight">Proses Kreatif Menuju Sukses</h3>
-                    <p class="c-text-2 text-sm">Mekanisme dan tahapan pengerjaan desain yang terukur untuk setiap proyek.</p>
+        <section id="process" class="section alt">
+            <div class="wrap">
+                <div class="head reveal" style="max-width:42rem">
+                    <h2 class="label center">Metodologi Kerja</h2>
+                    <h3 class="title">Proses Kreatif Menuju Sukses</h3>
+                    <p class="t2" style="font-size:.875rem">Mekanisme dan tahapan pengerjaan desain yang terukur untuk setiap proyek.</p>
                 </div>
-
-                <div id="process-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 relative"></div>
+                <div class="steps" id="process-grid"></div>
             </div>
         </section>
 
         <!-- ===== 5. MARKETPLACE ===== -->
-        <section id="marketplaces" class="py-20 sm:py-24 relative overflow-hidden">
-            <div class="absolute top-1/2 left-1/4 w-80 h-80 rounded-full bg-gradient-to-br from-orange-500/5 to-transparent blur-3xl pointer-events-none" aria-hidden="true"></div>
-            <div class="max-w-7xl mx-auto px-4 sm:px-6 relative z-10">
-                <div class="text-center max-w-3xl mx-auto mb-12 sm:mb-16 space-y-4 reveal">
-                    <h2 class="section-label center">Toko Digital &amp; Aset Desain</h2>
-                    <h3 class="text-3xl sm:text-4xl font-extrabold tracking-tight">Dapatkan Template &amp; Aset Kreatif Premium</h3>
-                    <p class="c-text-2 text-sm leading-relaxed">Kami aktif mendistribusikan karya digital berkualitas tinggi, mulai dari aset dan template microstock global hingga buku cetak lokal. Jelajahi melalui marketplace resmi di bawah ini.</p>
+        <section id="marketplaces" class="section">
+            <div class="orb pulse" style="top:50%;left:25%;width:20rem;height:20rem;background:linear-gradient(135deg,rgba(249,115,22,.06),transparent)" aria-hidden="true"></div>
+            <div class="wrap" style="position:relative;z-index:1">
+                <div class="head reveal">
+                    <h2 class="label center">Toko Digital &amp; Aset Desain</h2>
+                    <h3 class="title">Dapatkan Template &amp; Aset Kreatif Premium</h3>
+                    <p class="t2" style="font-size:.875rem;line-height:1.7">Kami aktif mendistribusikan karya digital berkualitas tinggi, mulai dari aset dan template microstock global hingga buku cetak lokal. Jelajahi melalui marketplace resmi di bawah ini.</p>
                 </div>
-
-                <div class="grid grid-cols-1 md:grid-cols-3 gap-4 max-w-5xl mx-auto reveal">
-                    <a href="https://www.shutterstock.com/g/aefixelstudio?rid=332430329" target="_blank" rel="noopener noreferrer" class="market-card group">
-                        <div class="market-icon" style="background:rgba(225,37,27,.1);color:#E1251B"><i class="fa-solid fa-camera" aria-hidden="true"></i></div>
-                        <div class="min-w-0 flex-1"><h4 class="font-bold text-sm group-hover:text-orange-500 transition-colors">Shutterstock <i class="fa-solid fa-arrow-up-right-from-square text-[10px] opacity-50" aria-hidden="true"></i></h4><p class="text-xs c-text-2 truncate mt-0.5">Vektor premium &amp; ilustrasi komersial.</p></div>
+                <div class="markets reveal">
+                    <a href="https://www.shutterstock.com/g/aefixelstudio?rid=332430329" target="_blank" rel="noopener noreferrer" class="market">
+                        <span class="ic" style="background:rgba(225,37,27,.1);color:#E1251B"><i class="fa-solid fa-camera" aria-hidden="true"></i></span>
+                        <div><h4>Shutterstock <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i></h4><p class="t2">Vektor premium &amp; ilustrasi komersial.</p></div>
                     </a>
-                    <a href="https://lynk.id/af.graphees" target="_blank" rel="noopener noreferrer" class="market-card group">
-                        <div class="market-icon bg-orange-500/10 text-orange-500"><i class="fa-solid fa-link" aria-hidden="true"></i></div>
-                        <div class="min-w-0 flex-1"><h4 class="font-bold text-sm group-hover:text-orange-500 transition-colors">Lynk.id <i class="fa-solid fa-arrow-up-right-from-square text-[10px] opacity-50" aria-hidden="true"></i></h4><p class="text-xs c-text-2 truncate mt-0.5">Template media sosial &amp; produk digital.</p></div>
+                    <a href="https://lynk.id/af.graphees" target="_blank" rel="noopener noreferrer" class="market">
+                        <span class="ic" style="background:rgba(249,115,22,.1);color:#F97316"><i class="fa-solid fa-link" aria-hidden="true"></i></span>
+                        <div><h4>Lynk.id <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i></h4><p class="t2">Template media sosial &amp; produk digital.</p></div>
                     </a>
-                    <a href="https://shopee.co.id/af.pustaka.studio" target="_blank" rel="noopener noreferrer" class="market-card group">
-                        <div class="market-icon" style="background:rgba(238,77,45,.1);color:#EE4D2D"><i class="fa-solid fa-bag-shopping" aria-hidden="true"></i></div>
-                        <div class="min-w-0 flex-1"><h4 class="font-bold text-sm group-hover:text-orange-500 transition-colors">Shopee Store <i class="fa-solid fa-arrow-up-right-from-square text-[10px] opacity-50" aria-hidden="true"></i></h4><p class="text-xs c-text-2 truncate mt-0.5">Produk cetak, merchandise &amp; buku islami.</p></div>
+                    <a href="https://shopee.co.id/af.pustaka.studio" target="_blank" rel="noopener noreferrer" class="market">
+                        <span class="ic" style="background:rgba(238,77,45,.1);color:#EE4D2D"><i class="fa-solid fa-bag-shopping" aria-hidden="true"></i></span>
+                        <div><h4>Shopee Store <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i></h4><p class="t2">Produk cetak, merchandise &amp; buku islami.</p></div>
                     </a>
                 </div>
             </div>
         </section>
 
         <!-- ===== 6. KONTAK ===== -->
-        <section id="contact" class="py-20 sm:py-24 relative overflow-hidden">
-            <div class="absolute -bottom-40 -right-40 w-96 h-96 rounded-full bg-orange-500/10 blur-3xl pointer-events-none" aria-hidden="true"></div>
-            <div class="max-w-7xl mx-auto px-4 sm:px-6 grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-center relative z-10">
+        <section id="contact" class="section">
+            <div class="orb" style="bottom:-10rem;right:-10rem;width:24rem;height:24rem;background:rgba(249,115,22,.1)" aria-hidden="true"></div>
+            <div class="wrap contact-grid">
 
-                <div class="lg:col-span-5 space-y-8 reveal">
-                    <div class="space-y-4">
-                        <h2 class="section-label">Mulai Diskusi Proyek</h2>
-                        <h3 class="text-3xl sm:text-4xl font-extrabold tracking-tight leading-tight">Siap Melahirkan Karya Epik Bersama?</h3>
+                <div class="contact-info reveal">
+                    <div class="intro">
+                        <h2 class="label">Mulai Diskusi Proyek</h2>
+                        <h3 class="title">Siap Melahirkan Karya Epik Bersama?</h3>
                     </div>
-                    <p class="c-text-2 leading-relaxed">Hubungi kami untuk mendiskusikan visi kreatif Anda. Kami siap membantu mewujudkan solusi desain yang profesional dan berkarakter.</p>
-
-                    <div class="space-y-4">
-                        <a href="mailto:afgraphees@gmail.com" class="flex items-center gap-4 group">
-                            <div class="contact-icon"><i class="fa-regular fa-envelope text-lg" aria-hidden="true"></i></div>
-                            <div class="min-w-0"><span class="text-[10px] font-bold uppercase tracking-wider c-text-2 block">Kirim Email</span><span class="text-sm font-bold group-hover:text-orange-500 transition-colors break-all">afgraphees@gmail.com</span></div>
-                        </a>
-                        <a href="https://wa.me/6285117773960" target="_blank" rel="noopener noreferrer" class="flex items-center gap-4 group">
-                            <div class="contact-icon"><i class="fa-solid fa-phone text-lg" aria-hidden="true"></i></div>
-                            <div><span class="text-[10px] font-bold uppercase tracking-wider c-text-2 block">Konsultasi WhatsApp</span><span class="text-sm font-bold group-hover:text-orange-500 transition-colors">+62 851-1777-3960</span></div>
-                        </a>
-                        <div class="flex items-center gap-4">
-                            <div class="contact-icon"><i class="fa-solid fa-location-dot text-lg" aria-hidden="true"></i></div>
-                            <div><span class="text-[10px] font-bold uppercase tracking-wider c-text-2 block">Studio Kreatif</span><p class="text-sm font-bold mt-0.5">Pamekasan, Jawa Timur, Indonesia</p></div>
-                        </div>
+                    <p class="t2" style="line-height:1.8">Hubungi kami untuk mendiskusikan visi kreatif Anda. Kami siap membantu mewujudkan solusi desain yang profesional dan berkarakter.</p>
+                    <div class="contact-list">
+                        <a href="mailto:afgraphees@gmail.com" class="contact-item"><span class="ic"><i class="fa-regular fa-envelope" aria-hidden="true"></i></span><span><small>Kirim Email</small><b>afgraphees@gmail.com</b></span></a>
+                        <a href="https://wa.me/6285117773960" target="_blank" rel="noopener noreferrer" class="contact-item"><span class="ic"><i class="fa-solid fa-phone" aria-hidden="true"></i></span><span><small>Konsultasi WhatsApp</small><b>+62 851-1777-3960</b></span></a>
+                        <div class="contact-item"><span class="ic"><i class="fa-solid fa-location-dot" aria-hidden="true"></i></span><span><small>Studio Kreatif</small><b>Pamekasan, Jawa Timur, Indonesia</b></span></div>
                     </div>
                 </div>
 
-                <div class="lg:col-span-7 reveal">
-                    <form id="creative-contact-form" class="c-bg-2 p-6 sm:p-10 rounded-3xl border c-border shadow-xl space-y-6" novalidate>
+                <div class="reveal">
+                    <form class="form" id="creative-contact-form" novalidate>
                         <div>
-                            <label for="name" class="field-label">Nama Lengkap <span class="text-orange-500">*</span></label>
-                            <input type="text" id="name" name="name" required autocomplete="name" class="field" placeholder="Masukkan nama lengkap Anda">
+                            <label for="name" class="field-label">Nama Lengkap <span class="orange">*</span></label>
+                            <input type="text" id="name" name="name" class="field" required autocomplete="name" placeholder="Masukkan nama lengkap Anda">
                         </div>
                         <div>
-                            <label for="category_select" class="field-label">Pilihan Kategori Desain <span class="text-orange-500">*</span></label>
-                            <select id="category_select" required class="field">
+                            <label for="category_select" class="field-label">Pilihan Kategori Desain <span class="orange">*</span></label>
+                            <select id="category_select" class="field" required>
                                 <option value="" disabled selected>Pilih Kategori Desain...</option>
                                 <option value="Logo &amp; Identitas Visual">Logo &amp; Identitas Visual</option>
                                 <option value="Social Media">Social Media Design</option>
@@ -453,17 +621,15 @@
                                 <option value="Lainnya">Lainnya</option>
                             </select>
                         </div>
-                        <div id="other_category_container" class="hidden">
-                            <label for="other_category_input" class="field-label">Sebutkan Kategori Desain Lainnya <span class="text-orange-500">*</span></label>
+                        <div class="hide" id="other_category_container">
+                            <label for="other_category_input" class="field-label">Sebutkan Kategori Desain Lainnya <span class="orange">*</span></label>
                             <input type="text" id="other_category_input" class="field" placeholder="Contoh: Kemasan Produk, Kaos, dll.">
                         </div>
                         <div>
                             <label for="message" class="field-label">Pesan Tambahan (Brief / Keterangan Lain)</label>
-                            <textarea id="message" name="message" rows="4" class="field resize-none" placeholder="Tulis instruksi atau catatan singkat proyek di sini jika ada..."></textarea>
+                            <textarea id="message" name="message" rows="4" class="field" placeholder="Tulis instruksi atau catatan singkat proyek di sini jika ada..."></textarea>
                         </div>
-                        <button type="submit" class="w-full py-4 rounded-xl bg-gradient-to-r from-orange-500 to-amber-500 hover:from-orange-600 hover:to-amber-600 text-white font-bold shadow-lg shadow-orange-500/15 transition-all flex items-center justify-center gap-2">
-                            <span>Kirim Pesan via WhatsApp</span> <i class="fa-brands fa-whatsapp text-base" aria-hidden="true"></i>
-                        </button>
+                        <button type="submit" class="submit"><span>Kirim Pesan via WhatsApp</span> <i class="fa-brands fa-whatsapp" aria-hidden="true"></i></button>
                     </form>
                 </div>
             </div>
@@ -471,64 +637,58 @@
     </main>
 
     <!-- ===== FOOTER ===== -->
-    <footer class="border-t c-border c-bg-2 py-12 relative z-10">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 flex flex-col md:flex-row items-center justify-between gap-6">
+    <footer class="footer">
+        <div class="wrap">
             <a href="#hero" aria-label="Kembali ke atas">
-                <img src="images/AF New Logo Putih Full.png" alt="Logo AF Graphees" class="logo-dark h-8 w-auto object-contain">
-                <img src="images/AF New Logo2.png" alt="Logo AF Graphees" class="logo-light h-8 w-auto object-contain">
+                <img class="logo-dark" src="images/AF New Logo Putih Full.png" alt="Logo AF Graphees">
+                <img class="logo-light" src="images/AF New Logo2.png" alt="Logo AF Graphees">
             </a>
-            <p class="text-xs c-text-2 text-center">&copy; 2026 AF GRAPHEES — Ahmad Faisin, SE. Hak Cipta Dilindungi.</p>
-            <div class="flex items-center gap-3">
-                <a href="https://www.instagram.com/a.faaiziinn/" target="_blank" rel="noopener noreferrer" class="social-btn sm" title="Instagram Personal" aria-label="Instagram Personal"><i class="fa-brands fa-instagram text-sm" aria-hidden="true"></i></a>
-                <a href="https://www.instagram.com/af.graphees/" target="_blank" rel="noopener noreferrer" class="social-btn sm" title="Instagram Portofolio" aria-label="Instagram Portofolio"><i class="fa-brands fa-instagram text-sm" aria-hidden="true"></i></a>
-                <a href="https://www.tiktok.com/@faaiziinn" target="_blank" rel="noopener noreferrer" class="social-btn sm" title="TikTok" aria-label="TikTok"><i class="fa-brands fa-tiktok text-sm" aria-hidden="true"></i></a>
-                <a href="https://wa.me/6285117773960" target="_blank" rel="noopener noreferrer" class="social-btn sm" title="WhatsApp" aria-label="WhatsApp"><i class="fa-brands fa-whatsapp text-sm" aria-hidden="true"></i></a>
+            <p class="t2">&copy; 2026 AF GRAPHEES — Ahmad Faisin, SE. Hak Cipta Dilindungi.</p>
+            <div class="socials">
+                <a href="https://www.instagram.com/a.faaiziinn/" target="_blank" rel="noopener noreferrer" class="social sm" title="Instagram Personal" aria-label="Instagram Personal"><i class="fa-brands fa-instagram" aria-hidden="true"></i></a>
+                <a href="https://www.instagram.com/af.graphees/" target="_blank" rel="noopener noreferrer" class="social sm" title="Instagram Portofolio" aria-label="Instagram Portofolio"><i class="fa-brands fa-instagram" aria-hidden="true"></i></a>
+                <a href="https://www.tiktok.com/@faaiziinn" target="_blank" rel="noopener noreferrer" class="social sm" title="TikTok" aria-label="TikTok"><i class="fa-brands fa-tiktok" aria-hidden="true"></i></a>
+                <a href="https://wa.me/6285117773960" target="_blank" rel="noopener noreferrer" class="social sm" title="WhatsApp" aria-label="WhatsApp"><i class="fa-brands fa-whatsapp" aria-hidden="true"></i></a>
             </div>
         </div>
     </footer>
 
     <!-- ===== TOAST ===== -->
-    <div id="toast" role="status" aria-live="polite" class="fixed bottom-6 left-4 right-4 sm:left-auto sm:right-6 z-50 max-w-sm opacity-0 pointer-events-none transition-all duration-500" style="transform:translateY(10px)">
-        <div id="toast-card" class="border px-5 py-4 rounded-2xl shadow-2xl flex items-center gap-3.5">
-            <div id="toast-icon-bg" class="w-8 h-8 rounded-full flex items-center justify-center text-white shrink-0"><i id="toast-icon" class="fa-solid text-sm" aria-hidden="true"></i></div>
-            <div><h5 id="toast-title" class="font-bold text-sm text-white"></h5><p id="toast-desc" class="text-xs text-slate-200 mt-0.5 leading-relaxed"></p></div>
+    <div class="toast" id="toast" role="status" aria-live="polite">
+        <div class="toast-card success" id="toast-card">
+            <span class="toast-ic"><i class="fa-solid fa-check" id="toast-icon" aria-hidden="true"></i></span>
+            <div><h5 id="toast-title"></h5><p id="toast-desc"></p></div>
         </div>
     </div>
 
     <!-- ===== MODAL STUDI KASUS ===== -->
-    <div id="project-modal" role="dialog" aria-modal="true" aria-labelledby="modal-title" class="hidden fixed inset-0 z-50 items-center justify-center p-3 sm:p-4">
-        <div class="fixed inset-0 bg-slate-950/80 backdrop-blur-md" data-close-modal></div>
-        <div class="relative c-bg-2 c-text-1 w-full max-w-4xl rounded-3xl border c-border shadow-2xl overflow-hidden z-10 max-h-[90vh] flex flex-col">
-            <div class="flex justify-between items-center px-5 sm:px-6 py-4 border-b c-border">
-                <span class="text-xs font-extrabold uppercase tracking-widest text-orange-500" id="modal-category-badge"></span>
-                <button type="button" id="modal-close-btn" data-close-modal class="w-8 h-8 rounded-full c-bg-1 border c-border flex items-center justify-center hover:bg-orange-500 hover:text-white transition-all" aria-label="Tutup jendela detail proyek"><i class="fa-solid fa-xmark text-sm" aria-hidden="true"></i></button>
+    <div class="modal" id="project-modal" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+        <div class="modal-bg" data-close-modal></div>
+        <div class="modal-box">
+            <div class="modal-top">
+                <span id="modal-category-badge"></span>
+                <button type="button" class="modal-x" id="modal-close-btn" data-close-modal aria-label="Tutup jendela detail proyek"><i class="fa-solid fa-xmark" aria-hidden="true"></i></button>
             </div>
-            <div class="overflow-y-auto flex-1 p-5 sm:p-8 space-y-6 sm:space-y-8">
-                <div class="rounded-2xl overflow-hidden aspect-[4/3] border c-border bg-black/20"><img id="modal-image" src="" alt="" class="w-full h-full object-cover"></div>
-                <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8">
-                    <div class="lg:col-span-8 space-y-4">
-                        <h3 class="text-2xl sm:text-3xl font-extrabold" id="modal-title"></h3>
-                        <p class="c-text-2 leading-relaxed text-sm sm:text-base" id="modal-desc"></p>
-                    </div>
-                    <div class="lg:col-span-4 c-bg-1 p-5 rounded-2xl border c-border flex flex-col gap-4 h-fit">
-                        <div><span class="text-[10px] font-bold uppercase tracking-wider text-orange-500 block">Nama Klien</span><p class="text-sm font-bold mt-1" id="modal-client"></p></div>
-                        <div class="border-t c-border pt-3"><span class="text-[10px] font-bold uppercase tracking-wider text-orange-500 block">Kategori Pekerjaan</span><p class="text-sm font-bold mt-1" id="modal-category"></p></div>
-                        <div class="border-t c-border pt-3"><span class="text-[10px] font-bold uppercase tracking-wider text-orange-500 block">Aplikasi / Alat</span><div class="flex flex-wrap gap-1.5 mt-2" id="modal-tools"></div></div>
+            <div class="modal-body">
+                <div class="modal-img"><img id="modal-image" src="" alt=""></div>
+                <div class="modal-cols">
+                    <div><h3 id="modal-title"></h3><p class="t2" id="modal-desc"></p></div>
+                    <div class="meta">
+                        <div><small>Nama Klien</small><p id="modal-client"></p></div>
+                        <div><small>Kategori Pekerjaan</small><p id="modal-category"></p></div>
+                        <div><small>Aplikasi / Alat</small><div class="tags" id="modal-tools"></div></div>
                     </div>
                 </div>
             </div>
-            <div class="px-5 sm:px-6 py-4 border-t c-border flex justify-end gap-3">
-                <button type="button" data-close-modal class="px-6 py-2.5 rounded-full border c-border text-xs font-bold hover:bg-orange-500/10 transition-all">Tutup</button>
-                <a href="#contact" data-close-modal class="px-6 py-2.5 rounded-full bg-orange-500 text-white text-xs font-bold hover:bg-orange-600 transition-all">Diskusi Proyek Serupa</a>
+            <div class="modal-foot">
+                <button type="button" class="btn-outline" data-close-modal>Tutup</button>
+                <a href="#contact" class="btn-small" data-close-modal>Diskusi Proyek Serupa</a>
             </div>
         </div>
     </div>
 
-    <!-- Tombol tutup galeri (melayang) -->
-    <div id="sticky-close-container" class="hidden fixed bottom-6 left-1/2 -translate-x-1/2 z-40">
-        <button type="button" id="sticky-close-btn" class="px-5 py-3 bg-orange-500 hover:bg-orange-600 text-white rounded-full shadow-2xl shadow-orange-500/40 flex items-center gap-2 text-xs font-bold" title="Tutup galeri detail">
-            <i class="fa-solid fa-chevron-up text-sm" aria-hidden="true"></i><span>Tutup Galeri</span>
-        </button>
+    <div class="sticky-close" id="sticky-close-container">
+        <button type="button" id="sticky-close-btn" title="Tutup galeri detail"><i class="fa-solid fa-chevron-up" aria-hidden="true"></i><span>Tutup Galeri</span></button>
     </div>
 
 </div><!-- /#app -->
@@ -538,6 +698,7 @@
     'use strict';
 
     var $ = function (id) { return document.getElementById(id); };
+    var WA_NUMBER = '6285117773960';
 
     /* ===== A. DATA ===== */
     var projects = {
@@ -569,8 +730,6 @@
         { t: 'Serah Terima', d: 'Seluruh file desain final diserahkan dalam berbagai format lengkap siap cetak maupun digital, disertai panduan penggunaan praktis.' }
     ];
 
-    var WA_NUMBER = '6285117773960';
-
     /* ===== B. RENDER ===== */
     function esc(s) {
         return String(s).replace(/[&<>"']/g, function (c) {
@@ -580,47 +739,35 @@
 
     function renderMarquee() {
         var track = $('portfolio-marquee-track');
-        if (!track) return;
         var set = featuredOrder.map(function (id) {
             var p = projects[id];
-            return '<button type="button" data-project="' + id + '" class="mr-6 sm:mr-8 w-64 sm:w-80 shrink-0 group text-left focus:outline-none" aria-label="Lihat proyek ' + esc(p.short) + '">' +
-                '<div class="relative rounded-2xl overflow-hidden hover-zoom shadow-lg border c-border aspect-[4/3] bg-slate-900">' +
-                '<img src="' + esc(p.image) + '" alt="' + esc(p.title) + '" loading="lazy" class="w-full h-full object-cover">' +
-                '<div class="absolute inset-0 bg-gradient-to-t from-orange-950/90 via-orange-950/30 to-transparent opacity-100 sm:opacity-0 group-hover:opacity-100 group-focus-visible:opacity-100 transition-opacity duration-300 flex flex-col justify-end p-4 sm:p-5 whitespace-normal">' +
-                '<span class="text-[10px] text-orange-400 font-extrabold uppercase tracking-widest mb-1">' + esc(p.category) + '</span>' +
-                '<h4 class="text-sm sm:text-base font-bold text-white line-clamp-2">' + esc(p.short) + '</h4></div></div></button>';
+            return '<button type="button" class="card" data-project="' + id + '" aria-label="Lihat proyek ' + esc(p.short) + '">' +
+                '<div class="card-img"><img src="' + esc(p.image) + '" alt="' + esc(p.title) + '" loading="lazy">' +
+                '<div class="card-cap"><small>' + esc(p.category) + '</small><h4>' + esc(p.short) + '</h4></div></div></button>';
         }).join('');
         track.innerHTML = set + set; /* digandakan agar loop tanpa putus */
     }
 
     function renderSteps() {
-        var grid = $('process-grid');
-        if (!grid) return;
-        grid.innerHTML = '<div class="hidden lg:block absolute top-[48px] left-[10%] right-[10%] border-t-2 border-dashed border-orange-500/25" aria-hidden="true"></div>' +
-            steps.map(function (s, i) {
-                return '<article class="c-bg-1 border c-border p-6 rounded-3xl relative z-10 hover:shadow-xl hover:shadow-orange-500/5 transition-all duration-300 group reveal" style="transition-delay:' + (i * 100) + 'ms">' +
-                    '<div class="w-12 h-12 rounded-2xl bg-orange-500 text-white font-extrabold text-lg flex items-center justify-center shadow-lg shadow-orange-500/15 mb-6 group-hover:scale-110 transition-transform">' + (i + 1) + '</div>' +
-                    '<h4 class="font-bold text-lg mb-2 group-hover:text-orange-500 transition-colors">' + esc(s.t) + '</h4>' +
-                    '<p class="text-xs c-text-2 leading-relaxed">' + esc(s.d) + '</p></article>';
-            }).join('');
+        $('process-grid').innerHTML = '<div class="steps-line" aria-hidden="true"></div>' + steps.map(function (s, i) {
+            return '<article class="step reveal" style="transition-delay:' + (i * 100) + 'ms"><div class="num">' + (i + 1) + '</div>' +
+                '<h4>' + esc(s.t) + '</h4><p class="t2">' + esc(s.d) + '</p></article>';
+        }).join('');
     }
 
     /* ===== C. TEMA ===== */
     var THEMES = ['midnight', 'cream', 'minimalist'];
+    var THEME_COLORS = { midnight: '#070b13', cream: '#FAF6F0', minimalist: '#F4F4F6' };
 
     function setTheme(name) {
         if (THEMES.indexOf(name) === -1) name = 'midnight';
-        document.body.classList.remove('theme-midnight', 'theme-cream', 'theme-minimalist');
-        document.body.classList.add('theme-' + name);
+        document.body.className = 'theme-' + name;
         var meta = document.querySelector('meta[name="theme-color"]');
-        if (meta) meta.setAttribute('content', name === 'midnight' ? '#070b13' : (name === 'cream' ? '#FAF6F0' : '#F4F4F6'));
-
-        document.querySelectorAll('.theme-btn').forEach(function (btn) {
-            var active = btn.getAttribute('data-theme') === name;
-            btn.setAttribute('aria-pressed', active ? 'true' : 'false');
-            btn.classList.toggle('bg-orange-500', active);
-            btn.classList.toggle('text-white', active);
-            btn.classList.toggle('text-slate-400', !active);
+        if (meta) meta.setAttribute('content', THEME_COLORS[name]);
+        document.querySelectorAll('.theme-btn').forEach(function (b) {
+            var on = b.getAttribute('data-theme') === name;
+            b.classList.toggle('active', on);
+            b.setAttribute('aria-pressed', on ? 'true' : 'false');
         });
         try { localStorage.setItem('af_graphees_theme', name); } catch (e) { /* mode privat */ }
     }
@@ -629,52 +776,47 @@
         var saved = 'midnight';
         try { saved = localStorage.getItem('af_graphees_theme') || 'midnight'; } catch (e) { /* abaikan */ }
         setTheme(saved);
-        document.querySelectorAll('.theme-btn').forEach(function (btn) {
-            btn.addEventListener('click', function () { setTheme(btn.getAttribute('data-theme')); });
+        document.querySelectorAll('.theme-btn').forEach(function (b) {
+            b.addEventListener('click', function () { setTheme(b.getAttribute('data-theme')); });
         });
     }
 
     /* ===== D. MENU MOBILE ===== */
     function setMenu(open) {
-        var menu = $('mobile-menu'), icon = $('menu-icon'), btn = $('mobile-menu-btn');
-        menu.classList.toggle('hidden', !open);
-        menu.classList.toggle('flex', open);
-        icon.className = open ? 'fa-solid fa-xmark text-lg' : 'fa-solid fa-bars-staggered text-lg';
-        btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+        $('mobile-menu').classList.toggle('open', open);
+        $('menu-icon').className = open ? 'fa-solid fa-xmark' : 'fa-solid fa-bars-staggered';
+        $('mobile-menu-btn').setAttribute('aria-expanded', open ? 'true' : 'false');
     }
 
     function initMenu() {
         $('mobile-menu-btn').addEventListener('click', function () {
-            setMenu($('mobile-menu').classList.contains('hidden'));
+            setMenu(!$('mobile-menu').classList.contains('open'));
         });
         $('mobile-menu').querySelectorAll('a').forEach(function (a) {
             a.addEventListener('click', function () { setMenu(false); });
         });
-        window.matchMedia('(min-width: 768px)').addEventListener('change', function (e) { if (e.matches) setMenu(false); });
+        window.addEventListener('resize', function () { if (window.innerWidth >= 768) setMenu(false); });
     }
 
     /* ===== E. GALERI & MODAL ===== */
-    var galleryOpen = false;
-    var lastFocus = null;
-
-    function toggleGallery() {
-        var box = $('extended-portfolio-container'), sticky = $('sticky-close-container');
-        galleryOpen = !galleryOpen;
-        box.classList.toggle('hidden', !galleryOpen);
-        sticky.classList.toggle('hidden', !galleryOpen);
-        $('expand-portfolio-btn').setAttribute('aria-expanded', String(galleryOpen));
-        $('expand-btn-icon').className = 'fa-solid text-lg ' + (galleryOpen ? 'fa-chevron-up' : 'fa-chevron-down');
-        $('expand-btn-label').textContent = galleryOpen ? 'Sembunyikan Kanvas Galeri' : 'Lihat Kanvas Galeri Lengkap';
-        var target = galleryOpen ? box : $('portfolio');
-        target.scrollIntoView({ behavior: 'smooth', block: 'start' });
-        updateStickyClose();
-    }
+    var galleryOpen = false, lastFocus = null;
 
     function updateStickyClose() {
-        var sticky = $('sticky-close-container'), sec = $('portfolio');
         if (!galleryOpen) return;
-        var r = sec.getBoundingClientRect();
-        sticky.classList.toggle('hidden', r.top > window.innerHeight || r.bottom < 0);
+        var r = $('portfolio').getBoundingClientRect();
+        $('sticky-close-container').classList.toggle('show', !(r.top > window.innerHeight || r.bottom < 0));
+    }
+
+    function toggleGallery() {
+        galleryOpen = !galleryOpen;
+        var box = $('extended-portfolio-container');
+        box.classList.toggle('open', galleryOpen);
+        $('expand-portfolio-btn').setAttribute('aria-expanded', String(galleryOpen));
+        $('expand-btn-icon').className = galleryOpen ? 'fa-solid fa-chevron-up up' : 'fa-solid fa-chevron-down';
+        $('expand-btn-label').textContent = galleryOpen ? 'Sembunyikan Kanvas Galeri' : 'Lihat Kanvas Galeri Lengkap';
+        if (!galleryOpen) $('sticky-close-container').classList.remove('show');
+        (galleryOpen ? box : $('portfolio')).scrollIntoView({ behavior: 'smooth', block: 'start' });
+        updateStickyClose();
     }
 
     function openModal(id) {
@@ -686,29 +828,24 @@
         $('modal-title').textContent = p.title;
         $('modal-desc').textContent = p.desc;
         $('modal-client').textContent = p.client;
-        var img = $('modal-image');
-        img.src = p.image;
-        img.alt = p.title;
+        $('modal-image').src = p.image;
+        $('modal-image').alt = p.title;
         var tools = $('modal-tools');
         tools.innerHTML = '';
         p.tools.forEach(function (t) {
-            var b = document.createElement('span');
-            b.className = 'text-[10px] bg-orange-500/10 text-orange-500 px-2.5 py-1 rounded-full font-semibold border border-orange-500/15';
-            b.textContent = t;
-            tools.appendChild(b);
+            var s = document.createElement('span');
+            s.textContent = t;
+            tools.appendChild(s);
         });
-        var modal = $('project-modal');
-        modal.classList.remove('hidden');
-        modal.classList.add('flex');
+        $('project-modal').classList.add('open');
         document.body.style.overflow = 'hidden';
         $('modal-close-btn').focus();
     }
 
     function closeModal() {
-        var modal = $('project-modal');
-        if (modal.classList.contains('hidden')) return;
-        modal.classList.add('hidden');
-        modal.classList.remove('flex');
+        var m = $('project-modal');
+        if (!m.classList.contains('open')) return;
+        m.classList.remove('open');
         document.body.style.overflow = '';
         if (lastFocus && lastFocus.focus) lastFocus.focus();
     }
@@ -730,10 +867,8 @@
     var toastTimer;
     function showToast(type, title, message) {
         var toast = $('toast');
-        var ok = type === 'success';
-        $('toast-card').className = (ok ? 'bg-emerald-950/95 border-emerald-500' : 'bg-rose-950/95 border-rose-500') + ' backdrop-blur-md border text-white px-5 py-4 rounded-2xl shadow-2xl flex items-center gap-3.5';
-        $('toast-icon-bg').className = 'w-8 h-8 rounded-full flex items-center justify-center text-white shrink-0 ' + (ok ? 'bg-emerald-500' : 'bg-rose-500');
-        $('toast-icon').className = 'fa-solid text-sm ' + (ok ? 'fa-check' : 'fa-circle-exclamation');
+        $('toast-card').className = 'toast-card ' + type;
+        $('toast-icon').className = 'fa-solid ' + (type === 'success' ? 'fa-check' : 'fa-circle-exclamation');
         $('toast-title').textContent = title;
         $('toast-desc').textContent = message;
         toast.style.opacity = '1';
@@ -746,32 +881,29 @@
     }
 
     function initForm() {
-        var select = $('category_select'), otherBox = $('other_category_container'), otherInput = $('other_category_input');
+        var select = $('category_select'), box = $('other_category_container'), other = $('other_category_input');
 
         select.addEventListener('change', function () {
-            var other = select.value === 'Lainnya';
-            otherBox.classList.toggle('hidden', !other);
-            if (other) otherInput.focus(); else otherInput.value = '';
+            var isOther = select.value === 'Lainnya';
+            box.classList.toggle('hide', !isOther);
+            if (isOther) other.focus(); else other.value = '';
         });
 
         $('creative-contact-form').addEventListener('submit', function (e) {
             e.preventDefault();
             var name = $('name').value.trim();
-            var category = select.value === 'Lainnya' ? otherInput.value.trim() : select.value;
+            var category = select.value === 'Lainnya' ? other.value.trim() : select.value;
             var extra = $('message').value.trim();
 
             if (!name || !category) {
                 showToast('error', 'Formulir Belum Lengkap', 'Mohon isi nama lengkap dan pilih kategori desain terlebih dahulu.');
                 return;
             }
-
             var text = 'Halo, Nama Saya ' + name + ', saya bermaksud untuk melakukan kerjasama proyek desain ' + category + '.';
             if (extra) text += '\n\nDetail / Brief:\n' + extra;
 
             showToast('success', 'Menghubungkan ke WhatsApp...', 'Pesan brief Anda siap. Mengalihkan ke WhatsApp.');
             var url = 'https://wa.me/' + WA_NUMBER + '?text=' + encodeURIComponent(text);
-            /* Membuka tab baru setelah timeout sering diblokir pop-up blocker di mobile,
-               jadi pindah halaman langsung agar andal di semua browser. */
             setTimeout(function () { window.location.href = url; }, 600);
         });
     }
@@ -780,7 +912,6 @@
     function initBezier() {
         var box = $('interactive-box'), path = $('bezier-path');
         var l1 = $('guide-line1'), l2 = $('guide-line2'), n1 = $('control-node1'), n2 = $('control-node2'), label = $('artboard-coords');
-        if (!box || !path) return;
 
         function apply(x1, y1) {
             var x2 = 380 - x1, y2 = 300 - y1;
@@ -793,6 +924,7 @@
         }
         function move(cx, cy) {
             var r = box.getBoundingClientRect();
+            if (!r.width || !r.height) return;
             var x = Math.max(0, Math.min(cx - r.left, r.width));
             var y = Math.max(0, Math.min(cy - r.top, r.height));
             apply(Math.round(x / r.width * 380), Math.round(y / r.height * 300));
@@ -814,7 +946,7 @@
                 entries.forEach(function (en) {
                     if (en.isIntersecting) { en.target.classList.add('active'); obs.unobserve(en.target); }
                 });
-            }, { threshold: 0.1, rootMargin: '0px 0px -40px 0px' });
+            }, { threshold: 0.05, rootMargin: '0px 0px -30px 0px' });
             items.forEach(function (el) { io.observe(el); });
         } else {
             items.forEach(function (el) { el.classList.add('active'); });
@@ -822,16 +954,14 @@
 
         var header = $('main-header'), ticking = false;
         function onScroll() {
-            var small = window.scrollY > 40;
-            header.classList.toggle('py-4', !small);
-            header.classList.toggle('py-2.5', small);
-            header.classList.toggle('shadow-lg', small);
+            header.classList.toggle('small', window.scrollY > 40);
             updateStickyClose();
             ticking = false;
         }
         window.addEventListener('scroll', function () {
             if (!ticking) { ticking = true; requestAnimationFrame(onScroll); }
         }, { passive: true });
+        onScroll();
     }
 
     /* ===== I. INIT ===== */
