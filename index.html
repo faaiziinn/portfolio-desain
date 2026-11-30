@@ -137,13 +137,10 @@
         .theme-btn.active { background: #F97316; color: #fff; }
         .menu-btn { width: 2.5rem; height: 2.5rem; border-radius: .75rem; background: var(--bg2); border: 1px solid var(--bd); color: #F97316; display: flex; align-items: center; justify-content: center; font-size: 1.1rem; }
         .header .themes { display: none; }
-        .header .cta { display: inline-flex; padding: .5rem .95rem; font-size: .78rem; background: #FFFFFF; color: #0f172a; border: 1px solid var(--bd); box-shadow: 0 4px 12px rgba(0,0,0,.1); }
-        .header .cta:hover { background: #f8fafc; color: #F97316; }
-        .header .cta .icon-wa { display: inline-block; color: #25D366; font-size: 1rem; }
+        .header .cta { display: inline-flex; padding: .5rem .95rem; font-size: .78rem; background: #25D366; color: #FFFFFF; border: 1px solid #25D366; box-shadow: 0 4px 12px rgba(37,211,102,.25); }
+        .header .cta:hover { background: #1EBE5D; color: #FFFFFF; }
+        .header .cta .icon-wa { display: inline-block; color: #FFFFFF; font-size: 1rem; }
         .header .cta .icon-arrow { display: none; }
-        .theme-cream .header .cta, .theme-minimalist .header .cta { background: #25D366; color: #FFFFFF; border-color: #25D366; box-shadow: 0 4px 12px rgba(37,211,102,.25); }
-        .theme-cream .header .cta:hover, .theme-minimalist .header .cta:hover { background: #1EBE5D; color: #FFFFFF; }
-        .theme-cream .header .cta .icon-wa, .theme-minimalist .header .cta .icon-wa { color: #FFFFFF; }
         .mobile-menu { display: none; position: absolute; top: 100%; left: 0; right: 0; flex-direction: column; gap: .25rem; padding: 1.25rem 1.5rem 1.5rem; background: var(--bg1); border-bottom: 1px solid var(--bd); box-shadow: 0 20px 40px rgba(0,0,0,.25); }
         .mobile-menu.open { display: flex; }
         .mobile-menu a { padding: .65rem 0; font-weight: 500; border-bottom: 1px solid rgba(249,115,22,.1); }
@@ -369,8 +366,8 @@
             .footer .wrap { flex-direction: row; justify-content: space-between; }
         }
         @media (min-width: 1024px) and (pointer: fine) {
-            .header .cta, .theme-cream .header .cta, .theme-minimalist .header .cta { display: inline-flex; padding: .65rem 1.25rem; font-size: .875rem; background: linear-gradient(90deg,#F97316,#F59E0B); color: #fff; border: 0; box-shadow: none; }
-            .header .cta:hover, .theme-cream .header .cta:hover, .theme-minimalist .header .cta:hover { background: linear-gradient(90deg,#F97316,#F59E0B); color: #fff; box-shadow: 0 10px 25px rgba(249,115,22,.25); }
+            .header .cta { display: inline-flex; padding: .65rem 1.25rem; font-size: .875rem; background: linear-gradient(90deg,#F97316,#F59E0B); color: #fff; border: 0; box-shadow: none; }
+            .header .cta:hover { background: linear-gradient(90deg,#F97316,#F59E0B); color: #fff; box-shadow: 0 10px 25px rgba(249,115,22,.25); }
             .header .cta .icon-wa { display: none; }
             .header .cta .icon-arrow { display: inline-block; }
             .hero { min-height: 100vh; min-height: 100svh; padding-top: 8rem; }
