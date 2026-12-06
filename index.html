@@ -65,12 +65,24 @@
 </header>
 <main id="main-content">
   <section id="hero" class="hero">
+    <div class="hero-bg" aria-hidden="true">
+      <div class="hero-grid-lines"></div>
+      <div class="hero-geo-box"></div>
+      <div class="hero-pen-badge"><i class="fa-solid fa-pen-nib"></i></div>
+      <svg class="hero-vector-svg" viewBox="0 0 1200 700" preserveAspectRatio="xMidYMid slice">
+        <path class="hero-vector-path" d="M 100 500 C 280 180, 440 540, 620 270 S 940 120, 1120 240"/>
+        <line class="hero-vector-guide" x1="280" y1="180" x2="620" y2="270"/>
+        <line class="hero-vector-guide" x1="440" y1="540" x2="620" y2="270"/>
+        <rect class="hero-anchor" x="615.5" y="265.5" width="9" height="9"/>
+        <circle class="hero-handle" cx="280" cy="180" r="3.5"/>
+        <circle class="hero-handle" cx="440" cy="540" r="3.5"/>
+      </svg>
+    </div>
     <div class="orb o1 pulse" aria-hidden="true"></div>
     <div class="orb o2 pulse" aria-hidden="true"></div>
     <div class="wrap">
       <div class="hero-grid">
         <div class="hero-photo">
-          <div class="hero-glow pulse" aria-hidden="true"></div>
           <img src="images/foto-profil.png" alt="Ahmad Faisin, SE. - Graphic Designer" onerror="this.onerror=null;this.src='https://placehold.co/600x700/0f172a/f97316?text=Ahmad+Faisin';">
         </div>
         <div class="hero-text">
@@ -148,12 +160,27 @@
         </div>
         <div class="tools-box">
           <span class="small-label">Aplikasi &amp; Alat Kerja Favorit</span>
-          <div class="chips">
-            <span class="chip"><i class="fa-solid fa-feather" aria-hidden="true"></i> Affinity by Canva</span>
-            <span class="chip"><i class="fa-solid fa-bezier-curve" aria-hidden="true"></i> Corel Draw</span>
-            <span class="chip"><i class="fa-solid fa-wand-magic-sparkles" aria-hidden="true"></i> Photoshop</span>
-            <span class="chip"><i class="fa-solid fa-pen-nib" aria-hidden="true"></i> Sketchbook Pro</span>
-            <span class="chip"><i class="fa-solid fa-palette" aria-hidden="true"></i> Canva</span>
+          <div class="tool-dock" role="group" aria-label="Aplikasi dan alat kerja favorit">
+            <button type="button" class="tool-item" aria-label="Affinity by Canva" aria-pressed="false">
+              <span class="tool-app-icon"><img src="images/logo-affintybycanva.jpg" alt="Affinity by Canva" loading="lazy" onerror="this.onerror=null;this.src='https://placehold.co/64x64/1e293b/f97316?text=Af';"></span>
+              <span class="tool-label">Affinity by Canva</span>
+            </button>
+            <button type="button" class="tool-item" aria-label="CorelDRAW" aria-pressed="false">
+              <span class="tool-app-icon"><img src="images/logo-coreldraw.jpg" alt="CorelDRAW" loading="lazy" onerror="this.onerror=null;this.src='https://placehold.co/64x64/14532d/4ade80?text=Cdr';"></span>
+              <span class="tool-label">CorelDRAW</span>
+            </button>
+            <button type="button" class="tool-item" aria-label="Photoshop" aria-pressed="false">
+              <span class="tool-app-icon"><img src="images/logo-photoshop.jpg" alt="Photoshop" loading="lazy" onerror="this.onerror=null;this.src='https://placehold.co/64x64/001e36/31a8ff?text=Ps';"></span>
+              <span class="tool-label">Photoshop</span>
+            </button>
+            <button type="button" class="tool-item" aria-label="Sketchbook Pro" aria-pressed="false">
+              <span class="tool-app-icon"><img src="images/logo-sketchbookpro.jpg" alt="Sketchbook Pro" loading="lazy" onerror="this.onerror=null;this.src='https://placehold.co/64x64/431407/fb923c?text=Sb';"></span>
+              <span class="tool-label">Sketchbook Pro</span>
+            </button>
+            <button type="button" class="tool-item" aria-label="Canva" aria-pressed="false">
+              <span class="tool-app-icon"><img src="images/logo-canva.jpg" alt="Canva" loading="lazy" onerror="this.onerror=null;this.src='https://placehold.co/64x64/1e1b4b/38bdf8?text=Cn';"></span>
+              <span class="tool-label">Canva</span>
+            </button>
           </div>
         </div>
       </div>
@@ -168,7 +195,7 @@
       </div>
       <div class="portfolio-grid reveal" id="portfolio-grid"></div>
       <div class="load-more-wrap reveal" id="load-more-wrap">
-        <button type="button" class="btn-more" id="load-more-btn"><span>Lainnya</span><i class="fa-solid fa-plus" aria-hidden="true"></i></button>
+        <button type="button" class="btn-more" id="load-more-btn">Lainnya</button>
       </div>
       <div class="expand reveal">
         <button type="button" id="expand-portfolio-btn" title="Lihat Portofolio selengkapnya" aria-label="Buka atau tutup portofolio selengkapnya" aria-expanded="false" aria-controls="extended-portfolio-container"><i class="fa-solid fa-chevron-down" id="expand-btn-icon" aria-hidden="true"></i></button>
@@ -207,7 +234,7 @@
           <div class="lynk-dots" id="lynk-dots" role="tablist" aria-label="Navigasi produk Lynk.id"></div>
           <p class="lynk-swipe-hint"><i class="fa-solid fa-hand-pointer" aria-hidden="true"></i> Geser kartu ke kiri atau kanan</p>
           <div class="lynk-all-wrap">
-            <a href="https://lynk.id/af.graphees" target="_blank" rel="noopener noreferrer" class="lynk-visit-btn"><span>Lihat Semua Produk</span><i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i></a>
+            <a href="https://lynk.id/af.graphees" target="_blank" rel="noopener noreferrer" class="lynk-visit-btn">Lihat Semua Produk<i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i></a>
           </div>
         </div>
       </div>
@@ -267,7 +294,7 @@
             <label for="message" class="field-label">Pesan Tambahan (Brief / Keterangan Lain)</label>
             <textarea id="message" name="message" rows="4" class="field" placeholder="Tulis instruksi atau catatan singkat proyek di sini jika ada..."></textarea>
           </div>
-          <button type="submit" class="submit"><span>Kirim Pesan via WhatsApp</span> <i class="fa-brands fa-whatsapp" aria-hidden="true"></i></button>
+          <button type="submit" class="submit">Kirim Pesan via WhatsApp <i class="fa-brands fa-whatsapp" aria-hidden="true"></i></button>
         </form>
       </div>
     </div>
@@ -319,9 +346,9 @@
   </div>
 </div>
 <div class="sticky-close" id="sticky-close-container">
-  <button type="button" id="sticky-close-btn" title="Tutup portofolio detail"><i class="fa-solid fa-chevron-up" aria-hidden="true"></i><span>Tutup Portofolio</span></button>
+  <button type="button" id="sticky-close-btn" title="Tutup portofolio detail"><i class="fa-solid fa-chevron-up" aria-hidden="true"></i>Tutup Portofolio</button>
 </div>
 </div>
-<script type="module" src="script.js?v=3"></script>
+<script type="module" src="script.js?v=1"></script>
 </body>
 </html>

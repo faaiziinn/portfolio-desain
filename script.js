@@ -64,7 +64,7 @@ $('process-grid').innerHTML = '<div class="steps-line" aria-hidden="true"></div>
 ).join('');
 
 $('lynk-assets-grid').innerHTML = lynkAssets.map(({ title, format, price, image }, i) =>
-  `<article class="asset-card" data-idx="${i}"><a href="${LYNK_URL}" target="_blank" rel="noopener noreferrer" class="asset-thumb" aria-label="Beli ${esc(title)} di Lynk.id"><img src="${image}" alt="${esc(title)}" loading="lazy"><span class="asset-tag">${esc(format)}</span></a><div class="asset-body"><div><h5>${esc(title)}</h5><p class="asset-meta">Aset Digital • Unduh Instan</p></div><div class="asset-foot"><span class="asset-price">${price}</span><a href="${LYNK_URL}" target="_blank" rel="noopener noreferrer" class="asset-cta"><span>Beli</span> <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i></a></div></div></article>`
+  `<article class="asset-card" data-idx="${i}"><a href="${LYNK_URL}" target="_blank" rel="noopener noreferrer" class="asset-thumb" aria-label="Beli ${esc(title)} di Lynk.id"><img src="${image}" alt="${esc(title)}" loading="lazy"><span class="asset-tag">${esc(format)}</span></a><div class="asset-body"><div><h5>${esc(title)}</h5><p class="asset-meta">Aset Digital • Unduh Instan</p></div><div class="asset-foot"><span class="asset-price">${price}</span><a href="${LYNK_URL}" target="_blank" rel="noopener noreferrer" class="asset-cta">Beli <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i></a></div></div></article>`
 ).join('');
 $('lynk-dots').innerHTML = lynkAssets.map(({ title }, i) =>
   `<button type="button" class="lynk-dot" data-dot="${i}" role="tab" aria-label="Produk ${i + 1}: ${esc(title)}"></button>`
@@ -139,6 +139,21 @@ const setMenu = open => {
 $('mobile-menu-btn').addEventListener('click', () => setMenu(!menu.classList.contains('open')));
 menu.querySelectorAll('a').forEach(a => a.addEventListener('click', () => setMenu(false)));
 window.matchMedia('(min-width: 768px)').addEventListener('change', e => e.matches && setMenu(false));
+
+const toolItems = document.querySelectorAll('.tool-item');
+const setActiveTool = btn => {
+  toolItems.forEach(el => {
+    const on = el === btn;
+    el.classList.toggle('active', on);
+    el.setAttribute('aria-pressed', on);
+  });
+  btn?.scrollIntoView({ behavior: 'smooth', block: 'nearest', inline: 'nearest' });
+};
+toolItems.forEach(btn => {
+  btn.addEventListener('click', () => setActiveTool(btn.classList.contains('active') ? null : btn));
+  btn.addEventListener('mouseenter', () => setActiveTool(btn));
+});
+document.querySelector('.tool-dock').addEventListener('mouseleave', () => setActiveTool(null));
 
 const portfolio = $('portfolio');
 const stickyClose = $('sticky-close-container');
@@ -254,6 +269,15 @@ const observer = new IntersectionObserver((entries, obs) => entries.forEach(({ i
   obs.unobserve(target);
 }), { threshold: 0.05, rootMargin: '0px 0px -30px 0px' });
 document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+const heroSection = $('hero');
+new IntersectionObserver(entries => entries.forEach(({ isIntersecting }) => {
+  heroSection.classList.remove('in-view');
+  if (isIntersecting) {
+    void heroSection.offsetWidth;
+    heroSection.classList.add('in-view');
+  }
+}), { threshold: 0.15 }).observe(heroSection);
 
 const header = $('main-header');
 let ticking = false;
