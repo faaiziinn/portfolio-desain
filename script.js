@@ -38,11 +38,13 @@ const steps = [
 ];
 
 const lynkAssets = [
-  { title: 'Bundling 30+ Template Feed Instagram UMKM & Parfum', format: 'Canva & PSD Editable', price: 'Rp 49.000', image: 'images/5.jpg' },
-  { title: 'Paket Poster & Pamflet Event Otomotif Modern', format: 'CorelDraw & Affinity', price: 'Rp 35.000', image: 'images/3.jpg' },
-  { title: 'Template Sampul Buku Islami & Pendidikan Siap Cetak', format: 'PSD High-Res (CMYK)', price: 'Rp 45.000', image: 'images/4.jpg' },
-  { title: 'Kit Identitas Brand & Mockup Logo Profesional', format: 'CDR, EPS & SVG', price: 'Rp 59.000', image: 'images/6.jpg' },
-  { title: 'Koleksi Ornamen Kaligrafi & Vektor Islami Modern', format: 'CDR, AI & PNG Transparan', price: 'Rp 39.000', image: 'images/2.jpg' }
+  { title: 'Template Kalender 2027 Tema Cokelat Premium', format: 'Template Canva', price: 'Rp 30.000', image: 'images/assets/kalender-cokelat-premium-2027.webp' },
+  { title: 'Template Kalender 2027 Tema Hijau Premium', format: 'Template Canva', price: 'Rp 30.000', image: 'images/assets/kalender-hijau-premium-2027.webp' },
+  { title: 'Template Kalender 2027 Tema Corporate Biru', format: 'Template Canva', price: 'Rp 30.000', image: 'images/assets/kalender-corporate-biru-2027.webp' },
+  { title: 'Template Kalender 2027 Tema Corporate', format: 'Template Canva', price: 'Rp 30.000', image: 'images/assets/kalender-corporate-2027.webp' },
+  { title: 'Template Kalender Meja 2027 Tema Biru', format: 'Template Canva', price: 'Rp 30.000', image: 'images/assets/kalender-meja-biru-2027.webp' },
+  { title: 'Template Desain Siap Pakai Hari Batik Nasional', format: 'Template Canva', price: 'Rp 15.000', image: 'images/assets/hari-batik-2026.webp' },
+  { title: 'Template Desain Siap Pakai Hari Kesaktian Pancasila', format: 'Template Canva', price: 'Rp 15.000', image: 'images/assets/hari-kesaktian-pancasila-2026.webp' },  
 ];
 
 let shown = 0;
