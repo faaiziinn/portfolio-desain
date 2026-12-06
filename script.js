@@ -272,11 +272,7 @@ document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
 
 const heroSection = $('hero');
 new IntersectionObserver(entries => entries.forEach(({ isIntersecting }) => {
-  heroSection.classList.remove('in-view');
-  if (isIntersecting) {
-    void heroSection.offsetWidth;
-    heroSection.classList.add('in-view');
-  }
+  heroSection.classList.toggle('in-view', isIntersecting);
 }), { threshold: 0.15 }).observe(heroSection);
 
 const header = $('main-header');

@@ -1,3 +1,46 @@
+@font-face { font-family: 'Plus Jakarta Sans'; font-style: normal; font-weight: 300 800; font-display: swap; src: url(fonts/plus-jakarta-sans.woff2) format('woff2'); unicode-range: U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD; }
+@font-face { font-family: 'Playfair Display'; font-style: normal; font-weight: 600 700; font-display: swap; src: url(fonts/playfair-display.woff2) format('woff2'); unicode-range: U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD; }
+@font-face { font-family: 'Playfair Display'; font-style: italic; font-weight: 400; font-display: swap; src: url(fonts/playfair-display-italic.woff2) format('woff2'); unicode-range: U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD; }
+@font-face { font-family: 'Font Awesome 6 Free'; font-style: normal; font-weight: 900; font-display: swap; src: url(fonts/fa-solid-900.woff2) format('woff2'); }
+@font-face { font-family: 'Font Awesome 6 Free'; font-style: normal; font-weight: 400; font-display: swap; src: url(fonts/fa-regular-400.woff2) format('woff2'); }
+@font-face { font-family: 'Font Awesome 6 Brands'; font-style: normal; font-weight: 400; font-display: swap; src: url(fonts/fa-brands-400.woff2) format('woff2'); }
+.fa-solid, .fa-regular, .fa-brands { -moz-osx-font-smoothing: grayscale; -webkit-font-smoothing: antialiased; display: inline-block; font-style: normal; font-variant: normal; line-height: 1; text-rendering: auto; }
+.fa-solid, .fa-regular { font-family: 'Font Awesome 6 Free'; }
+.fa-brands { font-family: 'Font Awesome 6 Brands'; }
+.fa-solid { font-weight: 900; }
+.fa-regular, .fa-brands { font-weight: 400; }
+.fa-arrow-right::before { content: "\f061"; }
+.fa-arrow-up-right-from-square::before { content: "\f08e"; }
+.fa-bag-shopping::before { content: "\f290"; }
+.fa-bars-staggered::before { content: "\f550"; }
+.fa-bezier-curve::before { content: "\f55b"; }
+.fa-bullhorn::before { content: "\f0a1"; }
+.fa-camera::before { content: "\f030"; }
+.fa-check::before { content: "\f00c"; }
+.fa-chevron-down::before { content: "\f078"; }
+.fa-chevron-left::before { content: "\f053"; }
+.fa-chevron-right::before { content: "\f054"; }
+.fa-chevron-up::before { content: "\f077"; }
+.fa-circle-exclamation::before { content: "\f06a"; }
+.fa-circle-half-stroke::before { content: "\f042"; }
+.fa-circle-nodes::before { content: "\e4e2"; }
+.fa-cookie::before { content: "\f563"; }
+.fa-crop-simple::before { content: "\f565"; }
+.fa-hand-pointer::before { content: "\f25a"; }
+.fa-icons::before { content: "\f86d"; }
+.fa-location-dot::before { content: "\f3c5"; }
+.fa-moon::before { content: "\f186"; }
+.fa-palette::before { content: "\f53f"; }
+.fa-pen-nib::before { content: "\f5ad"; }
+.fa-phone::before { content: "\f095"; }
+.fa-print::before { content: "\f02f"; }
+.fa-signature::before { content: "\f5b7"; }
+.fa-sun::before { content: "\f185"; }
+.fa-xmark::before { content: "\f00d"; }
+.fa-envelope::before { content: "\f0e0"; }
+.fa-instagram::before { content: "\f16d"; }
+.fa-tiktok::before { content: "\e07b"; }
+.fa-whatsapp::before { content: "\f232"; }
 :root { --or: #F97316; --or2: #EA580C; --grad: linear-gradient(90deg, #F97316, #F59E0B); --glass: blur(26px) saturate(215%) contrast(108%) brightness(104%); }
 *, *::before, *::after { box-sizing: border-box; }
 html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; scroll-behavior: smooth; overflow-x: hidden; }

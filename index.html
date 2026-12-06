@@ -17,11 +17,11 @@
 <meta property="og:image" content="https://af-graphees.site/images/AF%20New%20Logo2.png">
 <meta name="twitter:card" content="summary_large_image">
 <script>document.documentElement.className = 'js';</script>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;1,400&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-<link rel="stylesheet" href="style.css?v=1">
+<link rel="preload" href="fonts/plus-jakarta-sans.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/fa-solid-900.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/fa-brands-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="images/foto-profil.webp" as="image" type="image/webp" fetchpriority="high">
+<link rel="stylesheet" href="style.css?v=2">
 </head>
 <body class="theme-midnight">
 <div id="app">
@@ -83,7 +83,7 @@
     <div class="wrap">
       <div class="hero-grid">
         <div class="hero-photo">
-          <img src="images/foto-profil.webp" alt="Ahmad Faisin, SE. - Graphic Designer" onerror="this.onerror=null;this.src='https://placehold.co/600x700/0f172a/f97316?text=Ahmad+Faisin';">
+          <img src="images/foto-profil.webp" fetchpriority="high" alt="Ahmad Faisin, SE. - Graphic Designer" onerror="this.onerror=null;this.src='https://placehold.co/600x700/0f172a/f97316?text=Ahmad+Faisin';">
         </div>
         <div class="hero-text">
           <div>
@@ -162,23 +162,23 @@
           <span class="small-label">Aplikasi &amp; Alat Kerja Favorit</span>
           <div class="tool-dock" role="group" aria-label="Aplikasi dan alat kerja favorit">
             <button type="button" class="tool-item" aria-label="Affinity by Canva" aria-pressed="false">
-              <span class="tool-app-icon"><img src="images/logo-affinitybycanva.webp" alt="Affinity by Canva" loading="lazy" onerror="this.onerror=null;this.src='https://placehold.co/64x64/1e293b/f97316?text=Af';"></span>
+              <span class="tool-app-icon"><img src="images/logo-affinitybycanva.webp" alt="" loading="lazy" onerror="this.onerror=null;this.src='https://placehold.co/64x64/1e293b/f97316?text=Af';"></span>
               <span class="tool-label">Affinity by Canva</span>
             </button>
             <button type="button" class="tool-item" aria-label="CorelDRAW" aria-pressed="false">
-              <span class="tool-app-icon"><img src="images/logo-coreldraw.webp" alt="CorelDRAW" loading="lazy" onerror="this.onerror=null;this.src='https://placehold.co/64x64/14532d/4ade80?text=Cdr';"></span>
+              <span class="tool-app-icon"><img src="images/logo-coreldraw.webp" alt="" loading="lazy" onerror="this.onerror=null;this.src='https://placehold.co/64x64/14532d/4ade80?text=Cdr';"></span>
               <span class="tool-label">CorelDRAW</span>
             </button>
             <button type="button" class="tool-item" aria-label="Photoshop" aria-pressed="false">
-              <span class="tool-app-icon"><img src="images/logo-photoshop.webp" alt="Photoshop" loading="lazy" onerror="this.onerror=null;this.src='https://placehold.co/64x64/001e36/31a8ff?text=Ps';"></span>
+              <span class="tool-app-icon"><img src="images/logo-photoshop.webp" alt="" loading="lazy" onerror="this.onerror=null;this.src='https://placehold.co/64x64/001e36/31a8ff?text=Ps';"></span>
               <span class="tool-label">Photoshop</span>
             </button>
             <button type="button" class="tool-item" aria-label="Sketchbook Pro" aria-pressed="false">
-              <span class="tool-app-icon"><img src="images/logo-sketchbookpro.webp" alt="Sketchbook Pro" loading="lazy" onerror="this.onerror=null;this.src='https://placehold.co/64x64/431407/fb923c?text=Sb';"></span>
+              <span class="tool-app-icon"><img src="images/logo-sketchbookpro.webp" alt="" loading="lazy" onerror="this.onerror=null;this.src='https://placehold.co/64x64/431407/fb923c?text=Sb';"></span>
               <span class="tool-label">Sketchbook Pro</span>
             </button>
             <button type="button" class="tool-item" aria-label="Canva" aria-pressed="false">
-              <span class="tool-app-icon"><img src="images/logo-canva.webp" alt="Canva" loading="lazy" onerror="this.onerror=null;this.src='https://placehold.co/64x64/1e1b4b/38bdf8?text=Cn';"></span>
+              <span class="tool-app-icon"><img src="images/logo-canva.webp" alt="" loading="lazy" onerror="this.onerror=null;this.src='https://placehold.co/64x64/1e1b4b/38bdf8?text=Cn';"></span>
               <span class="tool-label">Canva</span>
             </button>
           </div>
@@ -349,6 +349,6 @@
   <button type="button" id="sticky-close-btn" title="Tutup portofolio detail"><i class="fa-solid fa-chevron-up" aria-hidden="true"></i>Tutup Portofolio</button>
 </div>
 </div>
-<script type="module" src="script.js?v=5"></script>
+<script type="module" src="script.js?v=6"></script>
 </body>
 </html>
