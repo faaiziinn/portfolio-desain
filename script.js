@@ -6,7 +6,7 @@ const LYNK_URL = 'https://lynk.id/af.graphees';
 const projects = [
   { title: 'PT. KARYA RAFA MADINA', category: 'Logo & Identitas', client: 'PT. Karya Rafa Madina', image: 'images/6.jpg', tools: ['Sketchbook Pro', 'Affinity By Canva'],
     desc: 'Logo PT. Karya Rafa Madina dirancang sebagai representasi visual dari nilai-nilai utama perusahaan, yaitu profesionalisme, pertumbuhan, kolaborasi, dan keberlanjutan bisnis. Bentuk logo menggabungkan unsur inisial perusahaan yang dikembangkan menjadi simbol modern dan dinamis untuk mencerminkan perusahaan yang bergerak pada berbagai lini usaha dengan visi jangka panjang.' },
-  { title: 'FEED INSTAGRAM', category: 'Sosial Media', client: 'Arka Parfume', image: 'images/5.jpg', tools: ['Affinity By Canva', 'Photoshop'],
+  { title: 'FEED INSTAGRAM', category: 'Sosial Media', client: 'Pustaka Muba', image: 'images/5.jpg', tools: ['Affinity By Canva', 'Photoshop'],
     desc: 'Proyek desain feed Instagram yang kami tangani secara profesional melalui konsep minimalis dan selaras dengan identitas merek yang dibangun oleh klien. Seluruh materi tetap mematuhi ketentuan dan brief strategis dari klien.' },
   { title: 'ARKA PERFUME', category: 'Logo & Identitas', client: 'Arka Perfume', image: 'images/1.jpg', tools: ['Sketchbook Pro', 'Corel Draw'],
     desc: 'Secara keseluruhan bentuk ini merupakan logo inisial dari nama brand parfum ini, dengan modifikasi huruf serta visualisasi nilai kemewahan yang dikandung di dalamnya. Hal ini ditujukan untuk menegaskan visi misi dan profesionalitas kerja ke depannya.' },
@@ -16,18 +16,6 @@ const projects = [
     desc: 'Angka 19 pada logo ini dibentuk secara proporsional dengan konsep kaligrafi modern untuk merepresentasikan nilai religius yang selalu tertanam pada pesantren, sehingga seluruh aktivitasnya tetap berpegang pada nilai agama di tengah keberlanjutan peradaban dunia modern.' },
   { title: 'PAMFLET & POSTER EVENT', category: 'Pamflet & Poster', client: 'Motosphere 2025', image: 'images/3.jpg', tools: ['Affinity By Canva'],
     desc: 'Pamflet dan poster ini didesain untuk memenuhi kebutuhan publikasi acara klien kami dengan pendekatan visual otomotif modern yang dinamis.' },
-  { title: 'DESAIN KEMASAN PRODUK', short: 'DESAIN KEMASAN', category: 'Packaging & Branding', client: 'UMKM Lokal Madura', image: 'images/1.jpg', tools: ['Corel Draw', 'Photoshop'],
-    desc: 'Desain kemasan modern yang dirancang untuk meningkatkan daya tarik produk di pasar ritel sekaligus mempertahankan identitas merek yang kuat dan mudah dikenali konsumen.' },
-  { title: 'POSTER KAMPANYE DIGITAL', short: 'POSTER KAMPANYE', category: 'Sosial Media', client: 'Event Kreatif', image: 'images/3.jpg', tools: ['Affinity By Canva', 'Photoshop'],
-    desc: 'Materi visual promosi digital yang dirancang khusus untuk meningkatkan interaksi audiens di media sosial dengan komposisi tipografi yang tegas dan modern.' },
-  { title: 'IDENTITAS VISUAL KORPORAT', short: 'BRANDING KORPORAT', category: 'Logo & Identitas', client: 'Klien Korporat', image: 'images/6.jpg', tools: ['Sketchbook Pro', 'Corel Draw'],
-    desc: 'Pengembangan sistem identitas visual terpadu mencakup logo utama, palet warna, hingga panduan aplikasi pada berbagai media komunikasi perusahaan.' },
-  { title: 'KONTEN PROMOSI INSTAGRAM', short: 'KONTEN PROMOSI', category: 'Sosial Media', client: 'Arka Parfume', image: 'images/5.jpg', tools: ['Affinity By Canva', 'Canva'],
-    desc: 'Rangkaian desain konten promosi produk untuk kebutuhan pemasaran digital yang estetis, informatif, dan konsisten dengan karakter brand.' },
-  { title: 'DESAIN BUKU & PUBLIKASI', short: 'DESAIN PUBLIKASI', category: 'Desain Sampul Buku', client: 'CV. Pustaka Muba', image: 'images/4.jpg', tools: ['Photoshop', 'Corel Draw'],
-    desc: 'Tata letak dan desain sampul publikasi cetak dengan sentuhan tipografi modern yang elegan serta mudah dibaca.' },
-  { title: 'LOGO EVENT & KOMUNITAS', short: 'LOGO EVENT', category: 'Logo & Identitas', client: 'Komunitas Kreatif', image: 'images/2.jpg', tools: ['Sketchbook Pro', 'Affinity By Canva'],
-    desc: 'Perancangan logo khusus untuk kegiatan berskala besar yang memadukan unsur filosofis dan gaya visual kontemporer.' }
 ];
 
 const steps = [
